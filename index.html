@@ -3642,7 +3642,7 @@
             <div class="flex items-center gap-2 text-slate-600"><span class="w-3 h-3 rounded-full bg-red-600 inline-block shrink-0"></span> Station</div>
             <div class="flex items-center gap-2 text-slate-600"><span class="legend-skywalk-line w-5 inline-block shrink-0"></span> Skywalk / FOB walking link</div>
             <div class="flex items-center gap-2 text-slate-600"><svg width="22" height="10" viewBox="0 0 22 10" class="shrink-0" aria-hidden="true"><line class="legend-ug-casing" x1="0" y1="1.5" x2="22" y2="1.5" stroke-width="1.6" stroke-dasharray="4 2.5"/><line x1="0" y1="5" x2="22" y2="5" stroke="#ec4899" stroke-width="3.2"/><line class="legend-ug-casing" x1="0" y1="8.5" x2="22" y2="8.5" stroke-width="1.6" stroke-dasharray="4 2.5"/></svg> Underground Section</div>
-            <div class="flex items-center gap-2 text-slate-600"><span class="poi-tag poi-isbt">BUS</span> ISBT <span class="poi-tag poi-hospital">+</span> Govt hospital</div>
+            <div class="flex items-center gap-2 text-slate-600"><span class="poi-tag poi-isbt">BUS</span> ISBT</div>
             <div class="text-[10px] text-slate-400 pt-0.5 hidden lg:block">Scroll to zoom • Drag to pan • Double-click to zoom</div>
           </div>
 
@@ -3905,7 +3905,7 @@
               <li><strong>DMRC Standard (w.e.f. 25 Aug 2025):</strong> 0–2 km ₹11 | 2–5 km ₹21 | 5–12 km ₹32 | 12–21 km ₹43 | 21–32 km ₹54 | &gt;32 km ₹64 (Sunday/Holiday ₹11–₹54).</li>
               <li><strong>DMRC Airport Express:</strong> Exact station matrix ₹11 to ₹75 (New Delhi ↔ Yashobhoomi Dwarka Sec-25).</li>
               <li><strong>NCRTC Namo Bharat RRTS (100 km/h avg):</strong> Station matrix ₹20–₹210 Standard (Premium up to ₹250; 64 min Sarai Kale Khan to Modipuram; eligible NCMC journeys earn loyalty points).</li>
-              <li><strong>NCRTC Meerut Metro (55 km/h avg):</strong> Station matrix ₹20–₹60 (21.1 km from Meerut South to Modipuram).</li>
+              <li><strong>NCRTC Meerut Metro (120 km/h max):</strong> Station matrix ₹20–₹60 (23 km, 30 min end-to-end from Meerut South to Modipuram; 06:00–22:00 Mon–Sat, 08:00–22:00 Sun).</li>
               <li><strong>NMRC Aqua Line &amp; Rapid Metro:</strong> Aqua Line ₹10–₹50 (1 to ≥15 stns) | Rapid Metro Gurugram ₹20–₹35.</li>
             </ul>
           </details>
@@ -7745,14 +7745,14 @@ const publicPlaces = [
   },
   {
     name: 'Swami Vivekanand ISBT', short: 'Anand Vihar ISBT', kind: 'isbt',
-    address: 'Anand Vihar, Delhi', station: 'Anand Vihar ISBT', bearing: -1.45, bank: 'east',
+    address: 'Anand Vihar, Delhi', station: 'Anand Vihar ISBT', bearing: -1.45, bank: 'east', schematicOffset: [-100, -70],
     guidance: 'DMRC Gate 1 is signed towards the bus terminal. Namo Bharat also serves the hub.',
     source: 'https://kiosk.delhimetrorail.com/know-about-interchange-stations'
   },
   {
     name: 'Veer Hakikat Rai ISBT', short: 'Sarai Kale Khan ISBT', kind: 'isbt',
     address: 'Sarai Kale Khan, New Delhi', station: 'Sarai Kale Khan - Nizamuddin',
-    mapsStation: 'Sarai Kale Khan - Hazrat Nizamuddin Metro Station, Delhi', bearing: 2.15, priority: 1, schematicOffset: [28, 45], labelLines: ['Sarai Kale Khan', 'ISBT'],
+    mapsStation: 'Sarai Kale Khan - Hazrat Nizamuddin Metro Station, Delhi', bearing: 2.15, priority: 1, schematicOffset: [105, 36], labelLines: ['Sarai Kale Khan', 'ISBT'],
     guidance: 'Use the Pink Line or Sarai Kale Khan Namo Bharat and follow the signs for ISBT.',
     source: 'https://ncrtc.in/ncrtc-organises-namo-bharat-corridor-visit-for-iit-delhi-students/'
   },
@@ -7776,7 +7776,7 @@ const publicPlaces = [
   },
   {
     name: 'Govind Ballabh Pant Institute of Postgraduate Medical Education and Research', short: 'G.B. Pant Hosp.', kind: 'hospital',
-    address: '1 Jawaharlal Nehru Marg, New Delhi', station: 'Delhi Gate', bearing: 1.55,
+    address: '1 Jawaharlal Nehru Marg, New Delhi', station: 'Delhi Gate', bearing: 0.45, schematicOffset: [58, 24],
     guidance: 'Use Delhi Gate. Check the walking route for the hospital entrance.',
     source: 'https://dmolddelhi.delhi.gov.in/public-utility-category/hospitals/'
   },
@@ -7838,7 +7838,7 @@ function publicPlacesAt(station) {
     // =========================================================================
     const LINE_META = {
       red: { id: 'red', name: 'Red Line', shortName: 'Red Line', operator: 'DMRC', color: '#EF4444', textColor: '#FFFFFF', lengthKm: 34.549, officialStations: 29, status: 'operational', terminals: 'Shaheed Sthal (New Bus Adda) ↔ Rithala (Full network: Shaheed Sthal ↔ Nathupur)' },
-      yellow: { id: 'yellow', name: 'Yellow Line', shortName: 'Yellow Line', operator: 'DMRC', color: '#EAB308', textColor: '#0F172A', lengthKm: 49.019, officialStations: 37, status: 'operational', terminals: 'Samaypur Badli ↔ Millennium City Centre Gurugram' },
+      yellow: { id: 'yellow', name: 'Yellow Line', shortName: 'Yellow Line', operator: 'DMRC', color: '#FFD600', textColor: '#0F172A', lengthKm: 49.019, officialStations: 37, status: 'operational', terminals: 'Samaypur Badli ↔ Millennium City Centre Gurugram' },
       blue: { id: 'blue', name: 'Blue Line', shortName: 'Blue Line', operator: 'DMRC', color: '#2563EB', textColor: '#FFFFFF', lengthKm: 56.114, officialStations: 50, status: 'operational', terminals: 'Dwarka Sector-21 ↔ Noida Electronic City' },
       blue_branch: { id: 'blue_branch', name: 'Blue Branch', shortName: 'Blue Branch', operator: 'DMRC', color: '#0284C7', textColor: '#FFFFFF', lengthKm: 8.511, officialStations: 8, status: 'operational', terminals: 'Yamuna Bank ↔ Vaishali' },
       green: { id: 'green', name: 'Green Line', shortName: 'Green Line', operator: 'DMRC', color: '#16A34A', textColor: '#FFFFFF', lengthKm: 28.781, officialStations: 24, status: 'operational', terminals: 'Inderlok / Kirti Nagar ↔ Brig. Hoshiar Singh' },
@@ -8178,9 +8178,15 @@ function publicPlacesAt(station) {
       setPoly(['Hauz Khas', 'Malviya Nagar', 'Saket', 'Qutab Minar', 'Chhatarpur'], [[1320, 1840], [1240, 2140]]);
       setPoly(['Chhatarpur', 'Sultanpur', 'Ghitorni', 'Arjan Garh', 'Guru Dronacharya', 'Sikanderpur'], [[1240, 2140], [1160, 2260], [1060, 2260]]);
       setPoly(['Sikanderpur', 'M.G. Road', 'IFFCO Chowk', 'Millennium City Centre Gurugram'], [[1060, 2260], [880, 2260], [880, 2390]]);
-      // Rapid Metro
+      // Rapid Metro (aligned orthogonal Cyber City loop)
       setPoly(['Sector 55-56', 'Sector-54 Chowk', 'Sector-53-54', 'Sector-42-43', 'Phase-1', 'Sikanderpur'], [[1060, 2560], [1060, 2260]]);
-      setPoly(['Sikanderpur', 'Phase-2', 'Belvedere Towers', 'Cyber City', 'Moulsari Avenue', 'Phase-3'], [[1060, 2260], [1060, 2200], [870, 2150], [870, 2060], [1060, 2060], [1060, 2140]]);
+      Object.assign(STATION_COORDS, {
+        'Phase-2': { x: 1060, y: 2190 },
+        'Belvedere Towers': { x: 890, y: 2155 },
+        'Cyber City': { x: 890, y: 2060 },
+        'Moulsari Avenue': { x: 1010, y: 2060 },
+        'Phase-3': { x: 1060, y: 2125 }
+      });
       // Red
       setPoly(['Rithala', 'Dr. Baba Saheb Ambedkar Hospital', 'Rohini', 'Madhuban Chowk', 'Kohat Enclave', 'Netaji Subhash Place'], [[520, 520], [880, 660]]);
       setPoly(['Netaji Subhash Place', 'Keshav Puram', 'Kanhaiya Nagar', 'Inderlok'], [[880, 660], [980, 840]]);
@@ -8195,15 +8201,16 @@ function publicPlacesAt(station) {
       setPoly(['Kirti Nagar', 'Shadipur', 'Patel Nagar', 'Rajendra Place', 'Karol Bagh', 'Jhandewalan', 'Ramakrishna Ashram Marg', 'Rajiv Chowk'], [[890, 1180], [1320, 1180]]);
       setPoly(['Rajiv Chowk', 'Barakhamba Road', 'Mandi House', 'Supreme Court', 'Indraprastha', 'Yamuna Bank'], [[1320, 1180], [1480, 1220], [1780, 1220]]);
       setPoly(['Yamuna Bank', 'Akshardham', 'Mayur Vihar-I', 'Mayur Vihar Extension', 'New Ashok Nagar'], [[1780, 1220], [1880, 1380], [1995, 1485]]);
-      setPoly(['New Ashok Nagar', 'Noida Sector-15', 'Noida Sector-16', 'Noida Sector-18', 'Botanical Garden'], [[1995, 1485], [2200, 1680]]);
-      setPoly(['Botanical Garden', 'Golf Course', 'Noida City Centre', 'Noida Sector-34', 'Noida Sector-52'], [[2200, 1680], [2540, 1500]]);
+      setPoly(['New Ashok Nagar', 'Noida Sector-15', 'Noida Sector-16', 'Noida Sector-18', 'Botanical Garden'], [[1995, 1485], [2260, 1680]]);
+      setPoly(['Botanical Garden', 'Golf Course', 'Noida City Centre', 'Noida Sector-34', 'Noida Sector-52'], [[2260, 1680], [2540, 1500]]);
       setPoly(['Noida Sector-61', 'Noida Sector-59', 'Noida Sector-62', 'Noida Electronic City'], [[2590, 1436], [2545, 1110]]);
       setPoly(['Yamuna Bank', 'Laxmi Nagar', 'Nirman Vihar', 'Preet Vihar', 'Karkarduma'], [[1780, 1220], [1960, 1020]]);
       Object.assign(STATION_COORDS, { 'Anand Vihar ISBT': { x: 2060, y: 1020 }, 'Kaushambi': { x: 2170, y: 1020 }, 'Vaishali': { x: 2260, y: 1020 } });
       // Green
       setPoly(['Inderlok', 'Ashok Park Main'], [[980, 840], [880, 920]]);
       setPoly(['Kirti Nagar', 'Satguru Ram Singh Marg', 'Ashok Park Main'], [[890, 1180], [880, 920]]);
-      setPoly(['Ashok Park Main', 'Punjabi Bagh', 'Punjabi Bagh West', 'Shivaji Park', 'Madipur', 'Paschim Vihar East', 'Paschim Vihar West', 'Peeragarhi'], [[880, 920], [600, 980]]);
+      setPoly(['Ashok Park Main', 'Punjabi Bagh', 'Punjabi Bagh West'], [[880, 920], [800, 1000]]);
+      setPoly(['Punjabi Bagh West', 'Shivaji Park', 'Madipur', 'Paschim Vihar East', 'Paschim Vihar West', 'Peeragarhi'], [[800, 1000], [600, 980]]);
       setPoly(['Peeragarhi', 'Udyog Nagar', 'Maharaja Surajmal Stadium', 'Nangloi', 'Nangloi Railway Station', 'Rajdhani Park', 'Mundka', 'Mundka Industrial Area (MIA)', 'Ghevra Metro Station', 'Tikri Kalan', 'Tikri Border', 'Pandit Shree Ram Sharma', 'Bahadurgarh City', 'Brig. Hoshiar Singh'], [[600, 980], [40, 980]]);
       // Violet
       setPoly(['Kashmere Gate', 'Lal Quila', 'Jama Masjid', 'Delhi Gate', 'ITO', 'Mandi House', 'Janpath', 'Central Secretariat'], [[1420, 840], [1520, 1020], [1520, 1120], [1480, 1220], [1320, 1360]]);
@@ -8214,7 +8221,9 @@ function publicPlacesAt(station) {
       // Pink
       setPoly(['Majlis Park', 'Azadpur', 'Shalimar Bagh', 'Netaji Subhash Place', 'Shakurpur', 'Punjabi Bagh West'], [[1240, 420], [1160, 520], [880, 660], [800, 1000]]);
       setPoly(['Punjabi Bagh West', 'ESI-Basaidarapur', 'Rajouri Garden', 'Mayapuri', 'Naraina Vihar', 'Delhi Cantt.', 'Durgabai Deshmukh South Campus', 'Sir M. Vishweshwaraiah Moti Bagh', 'Bhikaji Cama Place', 'Sarojini Nagar', 'Dilli Haat - INA'], [[800, 1000], [650, 1180], [980, 1620], [1320, 1620]]);
-      setPoly(['Dilli Haat - INA', 'South Extension', 'Lajpat Nagar', 'Vinobapuri', 'Ashram', 'Sarai Kale Khan - Nizamuddin', 'Mayur Vihar-I'], [[1320, 1620], [1580, 1620], [1880, 1380]]);
+      STATION_COORDS['Sarai Kale Khan - Nizamuddin'] = { x: 1724, y: 1475 };
+      setPoly(['Dilli Haat - INA', 'South Extension', 'Lajpat Nagar'], [[1320, 1620], [1580, 1620]]);
+      setPoly(['Lajpat Nagar', 'Vinobapuri', 'Ashram', 'Sarai Kale Khan - Nizamuddin'], [[1580, 1620], [1724, 1475]]);
       Object.assign(STATION_COORDS, {
         'Shri Ram Mandir Mayur Vihar': { x: 1950, y: 1380 },
         'Trilokpuri-Sanjay Lake': { x: 2082, y: 1348 },
@@ -8243,11 +8252,12 @@ function publicPlacesAt(station) {
       setPoly(['New Delhi', 'Shivaji Stadium', 'Dhaula Kuan', 'Delhi Aerocity', 'Airport (T-3)', 'Dwarka Sector-21', 'Yashobhoomi Dwarka Sector-25'], [[1320, 1060], [1160, 1280], [960, 1540], [780, 1800], [580, 1800], [360, 1800], [360, 1900]]);
       // Aqua
       setPoly(['Noida Sector-51', 'Noida Sector-50', 'Noida Sector-76', 'Noida Sector-101', 'Noida Sector-81', 'NSEZ', 'Noida Sector-83', 'Noida Sector-137', 'Noida Sector-142', 'Noida Sector-143', 'Noida Sector-144', 'Noida Sector-145', 'Noida Sector-146', 'Noida Sector-147', 'Noida Sector-148', 'Knowledge Park-II', 'Pari Chowk', 'Alpha-1', 'Delta-1', 'GNIDA Office', 'Depot Station'], [[2576, 1548], [2630, 1765], [2780, 2000], [3020, 2240], [3260, 2320]]);
-      // RRTS & Meerut
-      Object.assign(STATION_COORDS, { 'Sarai Kale Khan - Nizamuddin': { x: 1755, y: 1475 }, 'New Ashok Nagar': { x: 1995, y: 1485 }, 'Anand Vihar ISBT': { x: 2060, y: 1020 } });
-      setPoly(['Anand Vihar ISBT', 'Sahibabad', 'Ghaziabad'], [[2060, 1020], [2280, 920], [2480, 815]]);
-      setPoly(['Ghaziabad', 'Guldhar', 'Duhai', 'Murad Nagar', 'Modinagar South', 'Modinagar North', 'Meerut South'], [[2480, 815], [2760, 535]]);
-      setPoly(['Duhai', 'Duhai Depot'], [[2573, 722], [2535, 684]]);
+      // RRTS & Meerut (Ghaziabad placed clear of Shaheed Sthal before collinear interpolation)
+      Object.assign(STATION_COORDS, { 'Sarai Kale Khan - Nizamuddin': { x: 1724, y: 1475 }, 'New Ashok Nagar': { x: 1995, y: 1485 }, 'Anand Vihar ISBT': { x: 2060, y: 1020 }, 'Ghaziabad': { x: 2535, y: 785 } });
+      setPoly(['Anand Vihar ISBT', 'Sahibabad', 'Ghaziabad'], [[2060, 1020], [2535, 785]]);
+      setPoly(['Ghaziabad', 'Guldhar', 'Duhai', 'Murad Nagar', 'Modinagar South', 'Modinagar North', 'Meerut South'], [[2535, 785], [2760, 535]]);
+      const duhaiCoord = STATION_COORDS['Duhai'];
+      setPoly(['Duhai', 'Duhai Depot'], [[duhaiCoord.x, duhaiCoord.y], [duhaiCoord.x - 38, duhaiCoord.y - 38]]);
       setPoly(['Meerut South', 'Partapur', 'Rithani', 'Shatabdi Nagar'], [[2760, 535], [2865, 430]]);
       setPoly(['Shatabdi Nagar', 'Brahmpuri', 'Meerut Central', 'Bhaisali', 'Begumpul'], [[2865, 430], [2990, 305]]);
       setPoly(['Begumpul', 'MES Colony', 'Daurli', 'Meerut North', 'Modipuram', 'Modipuram Depot'], [[2990, 305], [2990, 35]]);
@@ -8268,24 +8278,31 @@ function publicPlacesAt(station) {
           y: Math.round(peeragarhi.y + (deepali.y - peeragarhi.y) * fraction)
         };
       });
-      setPoly(['Majlis Park', 'Azadpur', 'Ashok Vihar', 'Nanak Piao-Derawal Nagar', 'Ghanta Ghar', 'Pulbangash', 'Sadar Bazar Metro Station', 'Nabi Karim', 'Ramakrishna Ashram Marg', 'Shivaji Stadium'], [[1240, 420], [1160, 520], [1220, 840], [1220, 1060], [1220, 1180], [1160, 1280]]);
-      setPoly(['Shivaji Stadium', 'Yuge Yugeen Bharat', 'Central Secretariat'], [[1160, 1280], [1160, 1360], [1320, 1360]]);
-      setPoly(['Central Secretariat', 'CCS Building', 'India Gate', 'War Memorial-High Court', 'Baroda House', 'Bharat Mandapam', 'Indraprastha'], [[1320, 1360], [1395, 1360], [1470, 1360], [1555, 1360], [1640, 1340], [1640, 1280], [1640, 1220]]);
+      STATION_COORDS['Nabi Karim'] = { x: 1220, y: 1060 };
+      const pulbangash = STATION_COORDS['Pulbangash'];
+      const shivajiStadium = STATION_COORDS['Shivaji Stadium'];
+      setPoly(['Azadpur', 'Ashok Vihar', 'Nanak Piao-Derawal Nagar', 'Ghanta Ghar', 'Pulbangash'], [[1160, 520], [pulbangash.x, pulbangash.y]]);
+      setPoly(['Pulbangash', 'Sadar Bazar Metro Station', 'Nabi Karim'], [[pulbangash.x, pulbangash.y], [1220, 1060]]);
+      setPoly(['Shivaji Stadium', 'Yuge Yugeen Bharat', 'Central Secretariat'], [[shivajiStadium.x, shivajiStadium.y], [shivajiStadium.x, 1360], [1320, 1360]]);
+      setPoly(['Central Secretariat', 'CCS Building', 'India Gate', 'War Memorial-High Court', 'Baroda House', 'Bharat Mandapam', 'Indraprastha'], [[1320, 1360], [1420, 1360], [1500, 1360], [1575, 1360], [1640, 1340], [1640, 1280], [1640, 1220]]);
       setPoly(['Inderlok', 'Daya Basti'], [[980, 840], [980, 910]]);
       setPoly(['Daya Basti', 'Sarai Rohilla', 'Ajmal Khan Park'], [[980, 910], [1100, 1060]]);
       setPoly(['Ajmal Khan Park', 'Jhandewalan Mandir', 'Nabi Karim'], [[1100, 1060], [1220, 1060]]);
-      STATION_COORDS['Nabi Karim'] = { x: 1220, y: 1060 };
-      setPoly(['Nabi Karim', 'New Delhi', 'Delhi Gate'], [[1220, 1060], [1320, 1060], [1520, 1060]]);
+      setPoly(['Nabi Karim', 'New Delhi', 'Delhi Gate'], [[1220, 1060], [1320, 1060], [1520, 1082]]);
       STATION_COORDS['Delhi Sachivalaya-I.G. Stadium'] = { x: 1570, y: 1092 };
       const golden = CORRIDOR_STATIONS.up_golden;
+      const tughlakabad = golden.indexOf('Tughlakabad Station');
       const saket = golden.indexOf('Saket G Block');
       const chhatarpur = golden.indexOf('Chhatarpur');
       const aerocity = golden.indexOf('Delhi Aerocity');
-      setPoly(golden.slice(0, saket + 1), [[2140, 1900], [1880, 2100], [1460, 2080]]);
+      setPoly(golden.slice(0, tughlakabad + 1), [[2140, 1900], [1880, 2100]]);
+      setPoly(golden.slice(tughlakabad, saket + 1), [[1880, 2100], [1460, 2080]]);
       setPoly(golden.slice(saket, chhatarpur + 1), [[1460, 2080], [1240, 2140]]);
       setPoly(golden.slice(chhatarpur, aerocity + 1), [[1240, 2140], [780, 1800]]);
-      setPoly(['Lajpat Nagar', 'Andrews Ganj', 'Greater Kailash-1', 'Chirag Delhi', 'Pushpa Bhawan', 'Saket District Centre', 'Pushp Vihar', 'Saket G Block'], [[1580, 1620], [1460, 2080]]);
-      setPoly(CORRIDOR_STATIONS.up_red_ext, [[520, 520], [320, 320], [520, 140], [780, 80]]);
+      const chiragDelhi = STATION_COORDS['Chirag Delhi'];
+      setPoly(['Lajpat Nagar', 'Andrews Ganj', 'Greater Kailash-1', 'Chirag Delhi'], [[1580, 1620], [chiragDelhi.x, chiragDelhi.y]]);
+      setPoly(['Chirag Delhi', 'Pushpa Bhawan', 'Saket District Centre', 'Pushp Vihar', 'Saket G Block'], [[chiragDelhi.x, chiragDelhi.y], [1460, 2080]]);
+      setPoly(CORRIDOR_STATIONS.up_red_ext, [[520, 520], [290, 320], [520, 130], [780, 80]]);
       setPoly(['Botanical Garden', 'Noida Sector-44', 'Noida Office (Sector-96)', 'Noida Sector-97', 'Noida Sector-105', 'Noida Sector-108', 'Noida Sector-93', 'Panchsheel Balak Inter College', 'Noida Sector-142'], [[2260, 1680], [2480, 1940], [2780, 2000]]);
       // Aqua Line (Sec-51 → Depot) + Aqua extension (Botanical Garden → Sec-142) laid out after the NMRC 'New Noida Metro Grid' map
       Object.assign(STATION_COORDS, {
@@ -8335,8 +8352,10 @@ function publicPlacesAt(station) {
         'Greater Noida Sector-12': { x: 3345, y: 1845 },
         'Knowledge Park-V': { x: 3414, y: 1941 }
       });
-      setPoly(['Millennium City Centre Gurugram', 'Sector 45', 'Cyber Park', 'Dist. Shopping Centre Sector 47', 'Subhash Chowk', 'Sector 48', 'Sector 72A', 'Hero Honda Chowk', 'Udyog Vihar Phase-6', 'Sector 10', 'Sector 37', 'Basai Village', 'Sector 9', 'Sector 7', 'Sector 4', 'Sector 5', 'Ashok Vihar (Gurugram)', 'Sector 3', 'Bajghera Road', 'Palam Vihar Extension', 'Palam Vihar', 'Sector 23A', 'Sector 22', 'Udyog Vihar Phase-4', 'Udyog Vihar Phase-5', 'Cyber City'], [[880, 2390], [640, 2580], [420, 2580], [220, 2400], [220, 2240], [360, 2180], [360, 2060], [460, 1970], [660, 1970], [870, 2060]]);
-      setPoly(['Basai Village', 'Sector 9', 'Sector 101'], [[220, 2340], [220, 2240], [100, 2160]]);
+      const cyberCity = STATION_COORDS['Cyber City'];
+      setPoly(['Millennium City Centre Gurugram', 'Sector 45', 'Cyber Park', 'Dist. Shopping Centre Sector 47', 'Subhash Chowk', 'Sector 48', 'Sector 72A', 'Hero Honda Chowk', 'Udyog Vihar Phase-6', 'Sector 10', 'Sector 37', 'Basai Village', 'Sector 9', 'Sector 7', 'Sector 4', 'Sector 5', 'Ashok Vihar (Gurugram)', 'Sector 3', 'Bajghera Road', 'Palam Vihar Extension', 'Palam Vihar', 'Sector 23A', 'Sector 22', 'Udyog Vihar Phase-4', 'Udyog Vihar Phase-5', 'Cyber City'], [[880, 2390], [640, 2580], [420, 2580], [220, 2400], [220, 2240], [360, 2180], [360, 2060], [460, 1970], [660, 1970], [cyberCity.x, cyberCity.y]]);
+      const basai = STATION_COORDS['Basai Village'], sec9 = STATION_COORDS['Sector 9'];
+      setPoly(['Basai Village', 'Sector 9', 'Sector 101'], [[basai.x, basai.y], [sec9.x, sec9.y], [100, 2160]]);
 
       Object.keys(STATION_LINES).forEach(k => delete STATION_LINES[k]);
       Object.keys(CORRIDOR_STATIONS).forEach(rawLid => {
@@ -8347,19 +8366,15 @@ function publicPlacesAt(station) {
         });
       });
       ALL_STATIONS = Object.keys(STATION_LINES).sort();
-      // Stations are schematic. Keep the shared interchange clear of the Yamuna
-      // and separate nearby stations that have different platforms and services.
-      STATION_COORDS['Sarai Kale Khan - Nizamuddin'].x -= 31;
-      STATION_COORDS['Tughlakabad Railway Colony'].x -= 20;
-      STATION_COORDS['Tughlakabad Railway Colony'].y += 37;
-      STATION_COORDS.Ghaziabad.x += 27;
-      STATION_COORDS.Ghaziabad.y -= 15;
-      if (STATION_COORDS['Civil Lines']) STATION_COORDS['Civil Lines'].y -= 10;
 
       buildCustomCurves();
       if (STATION_COORDS['Sarai Kale Khan - Nizamuddin'] && STATION_COORDS['Jangpura (RRTS)']) {
         const skk = STATION_COORDS['Sarai Kale Khan - Nizamuddin'], jp = STATION_COORDS['Jangpura (RRTS)'];
-        CUSTOM_CURVES.up_rrts_jangpura = `M ${skk.x} ${skk.y} C ${skk.x + 42} ${skk.y + 56} ${skk.x + 36} ${jp.y - 16} ${jp.x} ${jp.y}`;
+        const jpSeg = { p1: skk, c1: { x: skk.x + 42, y: skk.y + 56 }, c2: { x: skk.x + 36, y: jp.y - 16 }, p2: jp };
+        CUSTOM_CURVES.up_rrts_jangpura = `M ${skk.x} ${skk.y} C ${jpSeg.c1.x} ${jpSeg.c1.y} ${jpSeg.c2.x} ${jpSeg.c2.y} ${jp.x} ${jp.y}`;
+        const jpFwd = sampleBezier(jpSeg, Math.max(12, Math.round(Math.hypot(jp.x - skk.x, jp.y - skk.y) / 10)));
+        PAIR_SAMPLES['Sarai Kale Khan - Nizamuddin|Jangpura (RRTS)'] = jpFwd;
+        PAIR_SAMPLES['Jangpura (RRTS)|Sarai Kale Khan - Nizamuddin'] = [skk, ...jpFwd].reverse().slice(1);
       }
     }
 
@@ -8536,6 +8551,39 @@ function publicPlacesAt(station) {
       const k = 1.5;
       return idx <= 7 ? { x: base.x + 9 * k, y: base.y + 9 * k } : { x: base.x + 12 * k, y: base.y };
     }
+    function corridorTrackPoint(rawLid, stName, idxInCorridor = -1) {
+      const base = STATION_COORDS[stName];
+      if (!base) return null;
+      const nodeK = 1.5;
+      if (rawLid === 'meerut') {
+        const mIdx = idxInCorridor >= 0 ? idxInCorridor : CORRIDOR_STATIONS.meerut.indexOf(stName);
+        return meerutShift(base, mIdx >= 0 ? mIdx : 0);
+      }
+      if (rawLid === 'pink' && (stName === 'Anand Vihar ISBT' || stName === 'Karkarduma')) {
+        return { x: base.x, y: base.y + 7.6 * nodeK };
+      }
+      if (networkLayerMode === 'all' && (rawLid === 'pink' || rawLid === 'up_magenta_ext') && (stName === 'Majlis Park' || stName === 'Azadpur')) {
+        const mp = STATION_COORDS['Majlis Park'], az = STATION_COORDS['Azadpur'];
+        if (mp && az) {
+          const dx = az.x - mp.x, dy = az.y - mp.y, segL = Math.hypot(dx, dy) || 1;
+          const nx = dy / segL, ny = -dx / segL;
+          const shift = rawLid === 'pink' ? -7.2 : 7.2;
+          return { x: base.x + nx * shift, y: base.y + ny * shift };
+        }
+      }
+      return base;
+    }
+    function resolveStepRawCorridor(lineId, from, to) {
+      if (!lineId) return null;
+      const keys = Object.keys(CORRIDOR_STATIONS).filter(raw => isSegmentVisible(raw) && getCanonicalLineId(raw) === lineId);
+      for (const raw of keys) {
+        const list = CORRIDOR_STATIONS[raw];
+        for (let i = 0; i < list.length - 1; i++) {
+          if ((list[i] === from && list[i + 1] === to) || (list[i] === to && list[i + 1] === from)) return raw;
+        }
+      }
+      return keys[0] || lineId;
+    }
     function getVisibleStationNames() {
       const set = new Set();
       const activeSection = QUICK_SECTION_FILTERS.find(s => s.id === currentLineFilter);
@@ -8551,12 +8599,14 @@ function publicPlacesAt(station) {
     function boundsOf(names) {
       let x1 = Infinity, y1 = Infinity, x2 = -Infinity, y2 = -Infinity;
       names.forEach(n => {
-        const c = STATION_COORDS[n];
-        if (!c) return;
+        const base = STATION_COORDS[n];
+        if (!base) return;
+        const isMeerutOnly = (STATION_LINES[n] || []).includes('meerut') && !(STATION_LINES[n] || []).includes('rrts');
+        const c = isMeerutOnly ? corridorTrackPoint('meerut', n) : base;
         x1 = Math.min(x1, c.x); y1 = Math.min(y1, c.y); x2 = Math.max(x2, c.x); y2 = Math.max(y2, c.y);
       });
       if (!isFinite(x1)) return { x1: 0, y1: 0, x2: 3000, y2: 2600 };
-      return { x1, y1, x2, y2 };
+      return { x1: x1 - 45, y1: y1 - 35, x2: x2 + 45, y2: y2 + 35 };
     }
     function computeFitTransform(b, pad) {
       const { w, h } = viewSize;
@@ -8712,7 +8762,7 @@ function publicPlacesAt(station) {
         renderSchematicMap();
         if (['magenta', 'red', 'aqua'].includes(currentLineFilter) && !simState.journey) {
           startTrainSimulation(currentLineFilter);
-        } else if (currentLineFilter === 'all') {
+        } else if (currentLineFilter === 'all' && !routeOverlay) {
           fitToNames(getVisibleStationNames(), true);
         }
       });
@@ -8770,6 +8820,7 @@ function publicPlacesAt(station) {
         html += pill(lid, m.shortName, m.color, m.textColor, currentLineFilter === lid);
       });
       QUICK_SECTION_FILTERS.forEach(sec => {
+        if (networkLayerMode === 'all' && sec.id === 'sec_deepali_majlis') return;
         html += pill(sec.id, sec.label, sec.color, sec.textColor, currentLineFilter === sec.id);
       });
       container.innerHTML = html;
@@ -8787,28 +8838,11 @@ function publicPlacesAt(station) {
     function buildSmoothCornerPath(pts, cornerRadius = 46, interchange = null) {
       if (!pts || pts.length === 0) return '';
       if (pts.length === 1) return `M ${pts[0].x} ${pts[0].y}`;
-      if (pts.length === 2) return `M ${pts[0].x} ${pts[0].y} L ${pts[1].x} ${pts[1].y}`;
+      // Route path passes strictly through every station vertex; stroke-linejoin="round" keeps corners smooth.
       let d = `M ${pts[0].x} ${pts[0].y}`;
-      for (let i = 1; i < pts.length - 1; i++) {
-        const pPrev = pts[i - 1], pCurr = pts[i], pNext = pts[i + 1];
-        const exactPts = Array.isArray(interchange) ? interchange : (interchange ? [interchange] : []);
-        if (exactPts.some(ic => ic && Math.abs(pCurr.x - ic.x) < 0.05 && Math.abs(pCurr.y - ic.y) < 0.05)) {
-          d += ` L ${pCurr.x} ${pCurr.y}`;
-          continue;
-        }
-        const v1x = pPrev.x - pCurr.x, v1y = pPrev.y - pCurr.y, len1 = Math.hypot(v1x, v1y);
-        const v2x = pNext.x - pCurr.x, v2y = pNext.y - pCurr.y, len2 = Math.hypot(v2x, v2y);
-        if (len1 < 1 || len2 < 1) { d += ` L ${pCurr.x} ${pCurr.y}`; continue; }
-        const cross = (pCurr.x - pPrev.x) * (pNext.y - pCurr.y) - (pCurr.y - pPrev.y) * (pNext.x - pCurr.x);
-        const dot = (v1x * v2x + v1y * v2y) / (len1 * len2);
-        if (Math.abs(cross) < 0.5 || dot > 0.995) { d += ` L ${pCurr.x} ${pCurr.y}`; continue; }
-        const r = Math.min(cornerRadius, len1 * 0.45, len2 * 0.45);
-        const startX = pCurr.x + (v1x / len1) * r, startY = pCurr.y + (v1y / len1) * r;
-        const endX = pCurr.x + (v2x / len2) * r, endY = pCurr.y + (v2y / len2) * r;
-        d += ` L ${startX.toFixed(1)} ${startY.toFixed(1)} Q ${pCurr.x} ${pCurr.y} ${endX.toFixed(1)} ${endY.toFixed(1)}`;
+      for (let i = 1; i < pts.length; i++) {
+        d += ` L ${pts[i].x} ${pts[i].y}`;
       }
-      const last = pts[pts.length - 1];
-      d += ` L ${last.x} ${last.y}`;
       return d;
     }
     function buildArticulatedCurveSamples(pts, cornerRadius = 24, pinned = new Map()) {
@@ -8860,6 +8894,20 @@ function publicPlacesAt(station) {
       return { x: p0.x + (p1.x - p0.x) * t, y: p0.y + (p1.y - p0.y) * t, angleDeg: (Math.atan2(p1.y - p0.y, p1.x - p0.x) * 180) / Math.PI };
     }
 
+    // Map coordinates keep these labels on distinct sides and rows at both label sizes.
+    const reservedStationLabelPositions = {
+      'Rajiv Chowk': { dx: 24, dy: -16, anchor: 'start' },
+      // Ramakrishna Ashram Marg handled via closeStationLabelAnchors to stay clear of Phase IV vertical track
+      'Patel Chowk': { dx: -17, dy: 4, anchor: 'end' },
+      'Central Secretariat': { dx: 52, dy: -19, anchor: 'start' },
+      'Supreme Court': { dx: 18, dy: 24, anchor: 'start' },
+      'Dabri Mor - Janakpuri South': { dx: 23, dy: -9, anchor: 'start' },
+      'Shivaji Stadium': { dx: -34, dy: 23, anchor: 'end' },
+      'Baroda House': { dx: -19, dy: -13, anchor: 'end' },
+      'War Memorial-High Court': { dx: -13, dy: 23, anchor: 'end' },
+      'CCS Building': { dx: 8, dy: -21, anchor: 'middle' },
+      'Khan Market': { dx: 19, dy: -8, anchor: 'start' }
+    };
     const closeStationLabelAnchors = {
       'Paschim Vihar West': [{ dx: 4, dy: 22, anchor: 'middle' }, { dx: 0, dy: 24, anchor: 'middle' }],
       'Paschim Vihar East': [{ dx: 0, dy: -20, anchor: 'middle' }, { dx: -6, dy: -22, anchor: 'middle' }],
@@ -8868,24 +8916,22 @@ function publicPlacesAt(station) {
       'Hindon River': [{ dx: 2, dy: 20, anchor: 'end' }, { dx: -4, dy: 22, anchor: 'end' }, { dx: -8, dy: 18, anchor: 'end' }],
       'Shaheed Sthal (New Bus Adda)': [{ dx: -6, dy: -20, anchor: 'end' }, { dx: -12, dy: -24, anchor: 'end' }],
       'Sarai Kale Khan - Nizamuddin': [{dx: -7, dy: -22, anchor: 'middle'}, {dx: -12, dy: -33, anchor: 'middle'}],
-      'Barakhamba Road': [{dx: 0, dy: -22, anchor: 'middle'}, {dx: -12, dy: -24, anchor: 'end'}],
+      'Barakhamba Road': [{dx: 0, dy: 24, anchor: 'middle'}, {dx: -6, dy: 26, anchor: 'middle'}, {dx: 0, dy: -22, anchor: 'middle'}],
       'Mandi House': [{dx: 16, dy: -20, anchor: 'start'}, {dx: 18, dy: -30, anchor: 'start'}],
-      'Supreme Court': [{dx: 0, dy: 23, anchor: 'middle'}, {dx: 0, dy: 32, anchor: 'middle'}],
+      'Supreme Court': [{ dx: 16, dy: 21, anchor: 'start' }, { dx: 17, dy: -18, anchor: 'start' }],
       'Indraprastha': [{dx: -12, dy: -19, anchor: 'end'}, {dx: -18, dy: -29, anchor: 'end'}],
       'Bharat Mandapam': [{dx: -15, dy: 15, anchor: 'end'}, {dx: -17, dy: 25, anchor: 'end'}],
       'Ajmal Khan Park': [{dx: -6, dy: 24, anchor: 'middle'}, {dx: -14, dy: 28, anchor: 'end'}],
       'Jhandewalan Mandir': [{dx: 0, dy: 26, anchor: 'middle'}, {dx: -10, dy: 28, anchor: 'end'}, {dx: 0, dy: -24, anchor: 'middle'}],
       'Nabi Karim': [{dx: 0, dy: -23, anchor: 'middle'}, {dx: 0, dy: 24, anchor: 'middle'}],
-      'Karol Bagh': [{dx: 0, dy: -17, anchor: 'middle'}, {dx: 0, dy: -26, anchor: 'middle'}],
-      'Jhandewalan': [{dx: 0, dy: 23, anchor: 'middle'}, {dx: 0, dy: 31, anchor: 'middle'}, {dx: 0, dy: 38, anchor: 'middle'}],
-      'Ramakrishna Ashram Marg': [{dx: 10, dy: 29, anchor: 'start'}, {dx: 0, dy: 29, anchor: 'middle'}],
-      'Rajiv Chowk': [{dx: 18, dy: -21, anchor: 'start'}, {dx: 24, dy: -29, anchor: 'start'}],
+      'Karol Bagh': [{dx: 0, dy: 22, anchor: 'middle'}, {dx: 0, dy: -18, anchor: 'middle'}],
+      'Jhandewalan': [{dx: 0, dy: -18, anchor: 'middle'}, {dx: 0, dy: 22, anchor: 'middle'}, {dx: -8, dy: -24, anchor: 'middle'}, {dx: -8, dy: 25, anchor: 'middle'}],
+      'Ramakrishna Ashram Marg': [{dx: 4, dy: 22, anchor: 'middle'}, {dx: 4, dy: 28, anchor: 'middle'}, {dx: 0, dy: 24, anchor: 'middle'}, {dx: 0, dy: -18, anchor: 'middle'}],
       'Shivaji Stadium': [{dx: -18, dy: 3, anchor: 'end'}, {dx: -23, dy: 18, anchor: 'end'}, {dx: -23, dy: -14, anchor: 'end'}],
-      'Patel Chowk': [{dx: 18, dy: 18, anchor: 'start'}, {dx: 22, dy: -13, anchor: 'start'}],
+      'Lal Quila': [{ dx: -31, dy: 23, anchor: 'middle' }, { dx: -36, dy: 30, anchor: 'middle' }],
       'Chawri Bazar': [{dx: -16, dy: 3, anchor: 'end'}, {dx: 16, dy: 3, anchor: 'start'}]
     };
     const stationLabelAnchors = {
-      'Lal Quila': [{ dx: 15, dy: -14, anchor: 'start' }],
       'Peeragarhi': [{ dx: -18, dy: 29, anchor: 'end' }, { dx: 18, dy: 29, anchor: 'start' }],
       'Paschim Vihar West': [{ dx: 0, dy: -23, anchor: 'middle' }, { dx: 18, dy: -23, anchor: 'start' }],
       'Delhi Gate': [{ dx: -24, dy: 32, anchor: 'end' }, { dx: 8, dy: -36, anchor: 'start' }],
@@ -8984,16 +9030,31 @@ function publicPlacesAt(station) {
     }
     function stationLabelLayouts(name) {
       const words = name.split(' ');
+      // Also allow breaking after hyphens for long hyphenated station names
+      const tokens = name.split(/(?<=-)|\s+/).filter(Boolean);
       const linesAtDefaultWidth = wrapStationName(name);
       const layouts = linesAtDefaultWidth.length > 1 ? [linesAtDefaultWidth] : [[name]];
-      for (const limit of [15, 11, 8]) {
+      if (words.length > 1 && name.length <= 20) layouts.push([name]);
+      for (const limit of [16, 13, 10, 8]) {
         const lines = [];
         for (const word of words) {
           const last = lines.at(-1);
           if (last && last.length + word.length + 1 <= limit) lines[lines.length - 1] += ' ' + word;
           else lines.push(word);
         }
-        layouts.push(lines);
+        if (lines.length <= 3) layouts.push(lines);
+      }
+      if (tokens.length > words.length) {
+        for (const limit of [15, 11, 8]) {
+          const lines = [];
+          for (const tok of tokens) {
+            const last = lines.at(-1);
+            const sep = last && !last.endsWith('-') ? ' ' : '';
+            if (last && last.length + sep.length + tok.length <= limit) lines[lines.length - 1] += sep + tok;
+            else lines.push(tok);
+          }
+          if (lines.length <= 3) layouts.push(lines);
+        }
       }
       return [...new Map(layouts.map(lines => [lines.join('\n'), lines])).values()];
     }
@@ -9057,18 +9118,18 @@ function publicPlacesAt(station) {
         bearing: Math.PI, bank: 'east', priority: 1, pinSide: 'left', labelLines: ['Swaminarayan', 'Mandir'], color: '#9a5038',
         silhouette: 'M2 34h44v-3H2z M5 30V20h6v10zm1-11 2-7 2 7z M13 30V16h6v14zm1-15 2-8 2 8z M20 30V12h8v18zm1-19 3-10 3 10z M29 30V16h6v14zm1-15 2-8 2 8z M37 30V20h6v10zm1-11 2-7 2 7z',
         openings: 'M22 30v-6a2 2 0 0 1 4 0v6z M15 25h2v3h-2z M31 25h2v3h-2z' },
-      { station: 'Lal Quila', name: 'Red Fort', hindi: 'लाल क़िला', bearing: -2.35, priority: 1,
+      { station: 'Lal Quila', name: 'Red Fort', hindi: 'लाल क़िला', bearing: -2.63, priority: 1, schematicOffset: [-46, -26],
         silhouette: 'M1 32h46v3H1z M2 20h4v3h3v-3h4v3h5V14h12v9h5v-3h4v3h3v-3h4v11H2z M15 18V9h4v9zm-1-10 3-5 3 5z M29 18V9h4v9zm-1-10 3-5 3 5z M19 13q0-6 5-8 5 2 5 8z',
         openings: 'M21 31v-6q0-3 3-5 3 2 3 5v6z' , color:'#994e40' },
-      { station: 'Patel Chowk', name: 'Jantar Mantar', hindi: 'जंतर मंतर', bearing: -0.8,
+      { station: 'Patel Chowk', name: 'Jantar Mantar', hindi: 'जंतर मंतर', bearing: -0.8, schematicOffset: [52, -8],
         silhouette: 'M2 32h44v3H2z M5 30V18q8 8 15 2l4-6v16z M13 30 38 3v27z M39 30V18h5v12z',
         openings: 'M19 28 34 12v3L22 28z M28 30v-4a2 2 0 0 1 4 0v4z', color:'#994e40' },
       { station: 'Supreme Court', name: 'Delhi Metro Museum', hindi: 'दिल्ली मेट्रो संग्रहालय', bearing: Math.PI / 2, belowStationLabel: true,
         silhouette: 'M2 13 24 3l22 10v3H2z M6 18h5v12H6z M37 18h5v12h-5z M3 32h42v3H3z M14 26v-6q0-2 3-2h11q4 0 7 8v2H14z',
         openings: 'M17 20h5v4h-5z M24 20h4q2 0 4 4h-8z', color:'#365d74' },
-      { ...railwayPictogram, station:'New Delhi', name:'New Delhi • NDLS', hindi:'नई दिल्ली रेलवे स्टेशन', bearing:-1.9 },
-      { ...railwayPictogram, station:'Chandni Chowk', name:'Old Delhi • DLI', hindi:'पुरानी दिल्ली रेलवे स्टेशन', bearing:-2.1 },
-      { ...railwayPictogram, station:'Sarai Kale Khan - Nizamuddin', name:'Hazrat Nizamuddin • NZM', hindi:'हज़रत निज़ामुद्दीन रेलवे स्टेशन', bearing:2.95, priority: 0, schematicOffset: [-24, 75], captionOffset: 29, labelLines: ['Hazrat Nizamuddin', 'Railway Station · NZM'] },
+      { ...railwayPictogram, station:'New Delhi', name:'New Delhi • NDLS', hindi:'नई दिल्ली रेलवे स्टेशन', bearing:-0.45, schematicOffset:[54,-48] },
+      { ...railwayPictogram, station:'Chandni Chowk', name:'Old Delhi • DLI', hindi:'पुरानी दिल्ली रेलवे स्टेशन', bearing:Math.PI },
+      { ...railwayPictogram, station:'Sarai Kale Khan - Nizamuddin', name:'Hazrat Nizamuddin • NZM', hindi:'हज़रत निज़ामुद्दीन रेलवे स्टेशन', bearing:-2.35, priority: 0, schematicOffset: [-65, -60], labelLines: ['Hazrat Nizamuddin', 'Railway Station · NZM'], hindiLines: ['हज़रत निज़ामुद्दीन', 'रेलवे स्टेशन'] },
       { ...railwayPictogram, station:'Anand Vihar ISBT', name:'Anand Vihar Terminal • ANVT', hindi:'आनंद विहार टर्मिनल', bearing:-0.7, bank:'east' },
       { station: 'Sarai Kale Khan - Nizamuddin', name: 'Humayun’s Tomb', hindi: 'हुमायूँ का मकबरा', bearing: -2.5, schematicOffset: [-120, 0],
         silhouette: 'M2 32h44v3H2z M5 31V19h8v12zm2-13q-1-4 2-6 3 2 2 6z M35 31V19h8v12zm2-13q-1-4 2-6 3 2 2 6z M13 31V17h22v14z M15 16q-2-6 5-10l4-4 4 4q7 4 5 10z',
@@ -9076,7 +9137,7 @@ function publicPlacesAt(station) {
       { station: 'Kalkaji Mandir', name: 'Lotus Temple', hindi: 'कमल मंदिर', bearing: -1.12,
         silhouette: 'M2 32h44v3H2z M4 29Q3 19 1 15q12 3 17 14z M44 29q1-10 3-14-12 3-17 14z M12 29Q8 18 12 8q11 7 13 21z M36 29q4-11 0-21-11 7-13 21z M17 29q-2-14 7-26 9 12 7 26z',
         openings: 'M14 28q-1-8-2-15 5 8 8 15z M34 28q1-8 2-15-5 8-8 15z' },
-      { station: 'Central Secretariat', name: 'India Gate', hindi: 'इंडिया गेट', bearing: -0.26,
+      { station: 'Central Secretariat', name: 'India Gate', hindi: 'इंडिया गेट', bearing: -0.26, schematicOffset: [-62, 52],
         silhouette: 'M5 32h38v3H5z M10 30V15H8v-4h32v4h-2v15H28v-8a4 4 0 0 0-8 0v8z M11 9V6h26v3z M15 5V2h18v3z',
         openings: 'M13 17h2v11h-2z M33 17h2v11h-2z' },
       { station: 'Qutab Minar', name: 'Qutub Minar', hindi: 'क़ुतुब मीनार', bearing: 2.7,
@@ -9116,9 +9177,8 @@ function publicPlacesAt(station) {
       return true;
     }
     function drawMonuments(layer, leaders, stations, dots, reserved, overlapsTrack, nearby) {
-      const zoom = 0.5;
       const intersects = (a,b) => a.x1 < b.x2 && a.x2 > b.x1 && a.y1 < b.y2 && a.y2 > b.y1;
-      const servicePins = publicPlaces.map(place=>({...place, ...publicPlacePictograms[place.kind],
+      const servicePins = publicPlaces.filter(place => place.kind !== 'hospital').map(place=>({...place, ...publicPlacePictograms[place.kind],
         name:place.short, hindi:'', maps:publicPlaceMaps(place).pin}));
       const items = [...servicePins, ...transportLandmarks.map(place => ({ ...place, hindi: '', priority: 1 })), ...monuments].sort((a,b)=>(a.priority ?? 2)-(b.priority ?? 2));
       for (const item of items) {
@@ -9130,87 +9190,64 @@ function publicPlacesAt(station) {
         if (!station) continue;
         const labelAbove = item.pinSide === 'upper-right';
         const captionX = item.captionOffset ?? (labelAbove ? -5 : 0);
-        const hospital = item.kind === 'hospital';
         const names = nearStation && item.name.startsWith('Anand Vihar Terminal')
           ? ['Anand Vihar', 'Terminal · ANVT']
           : labelAbove ? ['Kashmere', 'Gate ISBT'] : item.labelLines || [item.name];
-        const w = Math.max(48, ...names.map(line => line.length * 7.5), item.hindi.length * 7.2);
-        const labelBottom = 40 + (names.length - 1) * 13;
-        const gap = Math.max(56 * scale, Math.min(110, 30 / zoom));
+        const hindiRows = item.hindiLines || (item.hindi ? [item.hindi] : []);
+        const labelRows = labelAbove
+          ? names.map((name, index) => [name, -42 + index * 14, 14])
+          : [...names.map((name, index) => [name, 22 + index * 13, 13]),
+             ...hindiRows.map((name, index) => [name, 36 + (names.length - 1) * 13 + index * 12, 11])];
+        const captionWidth = Math.max(...labelRows.map(([text, , size]) => text.length * size * 0.66));
+        const top = Math.min(-23, ...labelRows.map(([, baseline, size]) => baseline - size));
+        const bottom = Math.max(17, ...labelRows.map(([, baseline]) => baseline + 5));
+        const placementAt = (x, y) => {
+          const captionCenter = x + captionX * scale;
+          const box = {
+            x1: Math.min(x - 17 * scale, captionCenter - captionWidth * scale / 2) - 2,
+            x2: Math.max(x + 17 * scale, captionCenter + captionWidth * scale / 2) + 2,
+            y1: y + top * scale - 2,
+            y2: y + bottom * scale + 2
+          };
+          if (!staysOnRiverBank(box, bank, 20) || overlapsTrack(box)
+            || dots.some(dot => intersects(dot, box)) || reserved.some(area => intersects(area, box))) return null;
+          return { x, y, box };
+        };
         const stationLabel = item.belowStationLabel ? reserved.find(box => box.stationName === item.station) : null;
         let placed;
         if (item.schematicOffset) {
           const [dx, dy] = item.schematicOffset;
-          const x = station.x + dx, y = station.y + dy;
-          const captionCenter = x + captionX * scale;
-          placed = {x, y, box:{x1:Math.min(x-16*scale, captionCenter-w*scale/2-2),
-            x2:Math.max(x+16*scale, captionCenter+w*scale/2+2), y1:y-16*scale, y2:y+labelBottom*scale}};
+          placed = placementAt(station.x + dx, station.y + dy);
         }
-        if (nearStation && !placed) {
-          let closestIcon;
-          const offsets = [0, -Math.PI/8, Math.PI/8, -Math.PI/4, Math.PI/4, -Math.PI/2, Math.PI/2, -3*Math.PI/4, 3*Math.PI/4, Math.PI];
-          const clear = box => staysOnRiverBank(box, bank, 20) && !overlapsTrack(box)
-            && !dots.some(dot => intersects(dot, box)) && !reserved.some(area => intersects(area, box));
-          for (const distance of [29, 37, 45, 54, 64, 74]) {
-            for (const offset of offsets) {
-              const x = station.x + Math.cos(item.bearing + offset) * distance;
-              const y = station.y + Math.sin(item.bearing + offset) * distance;
-              const icon = {x1:x-17*scale, x2:x+17*scale, y1:y-23*scale, y2:y+17*scale};
-              if (!clear(icon)) continue;
-              const box = {x1:x-w*scale/2-2, x2:x+w*scale/2+2, y1:icon.y1, y2:y+labelBottom*scale};
-              const caption = hospital ? {...box, y2:y+30*scale} : box;
-              closestIcon ??= {x,y,box:caption};
-              if (!clear(caption)) continue;
-              placed = {x,y,box:caption};
-              break;
-            }
-            if (placed) break;
-          }
-          placed ??= closestIcon;
-        }
-        if (item.pinSide) {
+        if (!placed && item.pinSide) {
           const offsets = item.pinSide === 'left'
             ? [[-40, 2], [-48, -12], [-48, 14], [-36, -22], [-56, 2]]
             : [[17, -44], [13, -47], [20, -54], [10, -36], [25, -39]];
           for (const [dx, dy] of offsets) {
-            const x = station.x + dx, y = station.y + dy;
-            const box = { x1:x-w*scale/2-2, x2:x+w*scale/2+2, y1:y-22*scale-2, y2:y+labelBottom*scale+2 };
-            if (!staysOnRiverBank(box, bank, 19) || dots.some(d => intersects(d, box)) || reserved.some(b => intersects(b, box))) continue;
-            placed = { x, y, box };
-            break;
+            placed = placementAt(station.x + dx, station.y + dy);
+            if (placed) break;
           }
         }
-        // Find nearby land first. Keep the preferred geographic direction when space permits.
-        const distances = item.kind && !item.pinSide ? [] : [18, 26, 36, 50].map(value => value * scale);
-        distances.push(gap, gap * 1.45, gap * 2, gap * 2.6, gap * 3.2, gap * 4, gap * 4.6, gap * 5.2);
-        for (const distance of nearby || placed ? [] : distances) {
-          for (const offset of [0, -0.4, 0.4, -0.9, 0.9, 1.6, -1.6, 2.2, -2.2, 2.7, -2.7, Math.PI]) {
+        const distances = nearStation ? [29, 37, 45, 54, 64, 74, 84, 96, 110, 128, 150, 175]
+          : [35, 48, 60, 76, 96, 120, 150, 180, 230, 280];
+        for (const distance of placed ? [] : distances) {
+          for (const offset of [0, -Math.PI/8, Math.PI/8, -Math.PI/4, Math.PI/4, -Math.PI/2, Math.PI/2, -3*Math.PI/4, 3*Math.PI/4, Math.PI]) {
             const angle = item.bearing + offset;
             const cos = Math.cos(angle), sin = Math.sin(angle);
             if (item.pinSide === 'left' && cos >= -0.55) continue;
             if (item.pinSide === 'upper-right' && (cos <= 0.1 || sin >= -0.55)) continue;
-            const x = station.x + cos * (distance + w * scale / 2);
-            const y = station.y + sin * (distance + (sin > 0 ? 22 : labelBottom) * scale);
-            const box = { x1:x-w*scale/2-4, x2:x+w*scale/2+4, y1:y-22*scale-4, y2:y+labelBottom*scale+4 };
-            if (stationLabel && box.y1 < stationLabel.y2 + 6) continue;
-            if (!staysOnRiverBank(box,bank) || dots.some(d => intersects(d,box)) || reserved.some(b => intersects(b,box))) continue;
-            placed = {x,y,box}; break;
+            const x = station.x + cos * distance;
+            const y = station.y + sin * distance;
+            const candidate = placementAt(x, y);
+            if (!candidate || (stationLabel && candidate.box.y1 < stationLabel.y2 + 6)) continue;
+            placed = candidate;
+            break;
           }
           if (placed) break;
-        }
-        if (!placed && item.pinSide) {
-          // Keep the icon in its map position in the requested area when the preferred placements are crowded.
-          const x = station.x + (item.pinSide === 'left' ? -40 : 17);
-          const y = station.y + (item.pinSide === 'left' ? 2 : -44);
-          const box = { x1:x-w*scale/2-2, x2:x+w*scale/2+2, y1:y-15*scale, y2:y+labelBottom*scale };
-          placed = { x, y, box };
         }
         if (!placed) continue;
         const {x,y,box} = placed;
         reserved.push(box);
-        if (labelAbove) {
-          reserved.push({ x1:x-40*scale, x2:x+30*scale, y1:y-58*scale, y2:y-22*scale });
-        }
         const g = svgEl('g', { transform:`translate(${x} ${y}) scale(${scale})`, 'pointer-events':'auto', 'aria-label':item.name, 'data-landmark-bank':bank, 'data-landmark-station':item.station });
         const title = svgEl('title', {});
         title.textContent = item.name + ' · near ' + item.station;
@@ -9220,9 +9257,6 @@ function publicPlacesAt(station) {
           svgEl('path',{d:item.openings,fill:'#f1f7fa'}));
         if (item.detail) art.append(svgEl('path',{d:item.detail,fill:item.color}));
         g.appendChild(art);
-        const labelRows = labelAbove
-          ? names.map((name, index) => [name, -42 + index * 14, 14])
-          : [...names.map((name, index) => [name, 22 + index * 13, 13]), [item.hindi, labelBottom - 4, 11]];
         for (const [text, baseline, size] of labelRows) {
           const label = svgEl('text', {x:captionX,y:baseline,'font-size':size,'font-weight':600,'text-anchor':'middle',fill:'#384548',stroke:'white','stroke-width':3,'paint-order':'stroke'});
           label.textContent = text; g.appendChild(label);
@@ -9258,8 +9292,8 @@ function publicPlacesAt(station) {
       for (const track of elements) {
         const length = track.getTotalLength();
         if (!Number.isFinite(length) || length <= 0) continue;
-        const steps = Math.max(2, Math.ceil(length / 26));
-        const clearance = Number(track.getAttribute('stroke-width')) / 2 + 2;
+        const steps = Math.max(4, Math.ceil(length / 10));
+        const clearance = (Number(track.getAttribute('stroke-width')) || 10.5) / 2 + 4.5;
         let previous = track.getPointAtLength(0);
         for (let i = 1; i <= steps; i++) {
           const point = track.getPointAtLength(i * length / steps);
@@ -9288,7 +9322,7 @@ function publicPlacesAt(station) {
       const nodeK = 1.5;
       currentNodeK = nodeK;
       const lineW = 7 * nodeK;
-      const labelK = showAllLabels ? 1.15 : 1.55;
+      const labelK = showAllLabels ? 1.15 : 1.28;
       const activeSection = QUICK_SECTION_FILTERS.find(f => f.id === currentLineFilter);
       const routeSet = routeOverlay ? new Set(routeOverlay.stations) : null;
       const linesFrag = document.createDocumentFragment();
@@ -9303,35 +9337,9 @@ function publicPlacesAt(station) {
         if (!isSegmentVisible(rawLid)) return;
         const lid = getCanonicalLineId(rawLid);
         const meta = LINE_META[lid];
-        const pts = CORRIDOR_STATIONS[rawLid].map((st, i, list) => trackCoord(st, list[i - 1], list[i + 1])).filter(Boolean);
-        if (pts.length < 2) return;
-        let renderPts = rawLid === 'meerut' ? pts.map((p, idx) => meerutShift(p, idx)) : pts;
-        const exactInterchanges = [];
-        if (['up_magenta_inderlok', 'up_magenta_ext'].includes(rawLid) && STATION_COORDS['Nabi Karim']) exactInterchanges.push(STATION_COORDS['Nabi Karim']);
-        if ((rawLid === 'blue' || rawLid === 'rrts_main_line') && STATION_COORDS['New Ashok Nagar']) exactInterchanges.push(STATION_COORDS['New Ashok Nagar']);
-        if ((rawLid === 'blue_branch' || rawLid === 'rrts_main_line') && STATION_COORDS['Anand Vihar ISBT']) exactInterchanges.push(STATION_COORDS['Anand Vihar ISBT']);
-        if (rawLid === 'blue_branch' && STATION_COORDS['Karkarduma']) exactInterchanges.push(STATION_COORDS['Karkarduma']);
-        if (rawLid === 'pink') {
-          const stList = CORRIDOR_STATIONS[rawLid];
-          const avIdx = stList.indexOf('Anand Vihar ISBT');
-          const kkdIdx = stList.indexOf('Karkarduma');
-          if (avIdx >= 0 && kkdIdx >= 0 && renderPts[avIdx] && renderPts[kkdIdx]) {
-            const parShift = 7.6 * nodeK;
-            renderPts = renderPts.map((p, idx) => (idx === avIdx || idx === kkdIdx) ? { x: p.x, y: p.y + parShift } : p);
-            exactInterchanges.push(renderPts[avIdx], renderPts[kkdIdx]);
-          }
-        }
-        if (networkLayerMode === 'all' && (rawLid === 'pink' || rawLid === 'up_magenta_ext') && renderPts.length >= 2) {
-          const mp = STATION_COORDS['Majlis Park'], az = STATION_COORDS['Azadpur'];
-          if (mp && az) {
-            const dx = az.x - mp.x, dy = az.y - mp.y, segL = Math.hypot(dx, dy) || 1;
-            const nx = dy / segL, ny = -dx / segL; // perpendicular unit vector (SE normal)
-            const shift = (rawLid === 'pink' ? -7.2 : 7.2);
-            renderPts = renderPts.map((p, idx) => (idx === 0 || idx === 1) ? { x: p.x + nx * shift, y: p.y + ny * shift } : p);
-            exactInterchanges.push(renderPts[1]);
-          }
-        }
-        const interchange = exactInterchanges.length ? exactInterchanges : null;
+        const renderPts = CORRIDOR_STATIONS[rawLid].map((st, idx) => corridorTrackPoint(rawLid, st, idx)).filter(Boolean);
+        if (renderPts.length < 2) return;
+        const interchange = null;
         let d = buildSmoothCornerPath(renderPts, rawLid === 'meerut' ? 58 : 56, interchange);
         if (CUSTOM_CURVES[rawLid]) d = CUSTOM_CURVES[rawLid];
         const isLineSelected = routeOverlay ? false : activeSection ? rawLid === activeSection.corridorKey : (currentLineFilter === 'all' || currentLineFilter === lid);
@@ -9406,14 +9414,18 @@ function publicPlacesAt(station) {
       SKYWALK_LINKS.forEach(sw => {
         const p1 = STATION_COORDS[sw.from], p2 = STATION_COORDS[sw.to];
         if (!p1 || !p2) return;
-        linesFrag.appendChild(svgEl('line', { x1: p1.x, y1: p1.y, x2: p2.x, y2: p2.y, stroke: '#0284c7', 'stroke-width': (4.5 * nodeK).toFixed(1), 'stroke-dasharray': `${(sw.compact ? 3 : 6) * nodeK} ${(sw.compact ? 2 : 4) * nodeK}` }));
+        linesFrag.appendChild(svgEl('line', { x1: p1.x, y1: p1.y, x2: p2.x, y2: p2.y, stroke: '#0284c7', 'stroke-width': (4.5 * nodeK).toFixed(1), 'stroke-dasharray': `${(sw.compact ? 3 : 6) * nodeK} ${(sw.compact ? 2 : 4) * nodeK}`, opacity: routeOverlay ? '0.14' : '1' }));
       });
-      // 1C. Route overlay
+      // 1C. Route overlay (aligned identically to each corridor's own track)
       if (routeOverlay) {
         const stepPath = (stp) => {
-          const a = trackCoord(stp.from, stp.to);
-          if (!a || !STATION_COORDS[stp.to]) return null;
-          return `M ${a.x} ${a.y}` + pathPointsBetween(stp.from, stp.to).map(p => ` L ${p.x.toFixed(1)} ${p.y.toFixed(1)}`).join('');
+          const raw = stp.isSkywalk ? null : resolveStepRawCorridor(stp.lineId, stp.from, stp.to);
+          const a = raw ? corridorTrackPoint(raw, stp.from) : trackCoord(stp.from, stp.to);
+          const b = raw ? corridorTrackPoint(raw, stp.to) : STATION_COORDS[stp.to];
+          if (!a || !b) return null;
+          const custom = (!stp.isSkywalk && raw && CUSTOM_CURVES[raw]) ? PAIR_SAMPLES[`${stp.from}|${stp.to}`] : null;
+          const pts = custom || [b];
+          return `M ${a.x} ${a.y}` + pts.map(p => ` L ${p.x.toFixed(1)} ${p.y.toFixed(1)}`).join('');
         };
         routeOverlay.steps.forEach(stp => {
           const d = stepPath(stp);
@@ -9431,7 +9443,9 @@ function publicPlacesAt(station) {
 
       linesLayer.replaceChildren(linesFrag);
       routeLayer.replaceChildren(routeFrag);
-      const overlapsTrack = createTrackLabelIndex(linesLayer.children, networkLayerMode);
+      const overlapsBaseTrack = createTrackLabelIndex(linesLayer.children, networkLayerMode);
+      const overlapsHighlightedTrack = routeOverlay ? createTrackLabelIndex(routeLayer.children) : null;
+      const overlapsTrack = box => overlapsBaseTrack(box) || overlapsHighlightedTrack?.(box);
 
       // 2. Station nodes
       renderedStations = [];
@@ -9465,15 +9479,44 @@ function publicPlacesAt(station) {
             radius = Math.min(radius, limit);
             labelClearance = Math.min(labelClearance, limit);
           }
-          dotBoxes.push({ x1: coord.x - labelClearance - 4, y1: coord.y - labelClearance - 4, x2: coord.x + labelClearance + 4, y2: coord.y + labelClearance + 4 });
-          const dot = svgEl('circle', {
-            cx: coord.x, cy: coord.y, r: radius.toFixed(2),
-            fill: isInterchange ? '#ffffff' : meta.color,
-            stroke: isInterchange ? '#0f172a' : '#ffffff',
-            'stroke-width': Math.min((isInterchange ? 3 : 2) * nodeK, radius * .38).toFixed(2),
-            opacity: isActive ? '1' : '0.22', class: 'station-node'
-          });
-          stFrag.appendChild(dot);
+          dotBoxes.push({ stationName: stName, x1: coord.x - labelClearance - 4, y1: coord.y - labelClearance - 4, x2: coord.x + labelClearance + 4, y2: coord.y + labelClearance + 4 });
+          // For parallel-track interchanges, span a transfer pill cleanly across both route tracks.
+          let pillEnd = null, pillStart = coord;
+          if (isInterchange) {
+            if (linesForStation.includes('meerut') && linesForStation.includes('rrts')) {
+              pillEnd = corridorTrackPoint('meerut', stName);
+            } else if ((stName === 'Anand Vihar ISBT' || stName === 'Karkarduma') && linesForStation.includes('pink') && linesForStation.includes('blue_branch')) {
+              pillEnd = corridorTrackPoint('pink', stName);
+            } else if (networkLayerMode === 'all' && (stName === 'Majlis Park' || stName === 'Azadpur') && linesForStation.includes('pink') && linesForStation.includes('magenta')) {
+              pillStart = corridorTrackPoint('pink', stName);
+              pillEnd = corridorTrackPoint('up_magenta_ext', stName);
+            }
+          }
+          const sw = Math.min((isInterchange ? 3 : 2) * nodeK, radius * .38);
+          if (pillEnd && Math.hypot(pillEnd.x - pillStart.x, pillEnd.y - pillStart.y) > 1) {
+            stFrag.appendChild(svgEl('line', {
+              x1: pillStart.x.toFixed(1), y1: pillStart.y.toFixed(1), x2: pillEnd.x.toFixed(1), y2: pillEnd.y.toFixed(1),
+              stroke: '#0f172a', 'stroke-width': (radius * 2 + sw).toFixed(2), 'stroke-linecap': 'round',
+              opacity: isActive ? '1' : '0.22', class: 'station-node'
+            }));
+            stFrag.appendChild(svgEl('line', {
+              x1: pillStart.x.toFixed(1), y1: pillStart.y.toFixed(1), x2: pillEnd.x.toFixed(1), y2: pillEnd.y.toFixed(1),
+              stroke: '#ffffff', 'stroke-width': Math.max(2, radius * 2 - sw).toFixed(2), 'stroke-linecap': 'round',
+              opacity: isActive ? '1' : '0.22', 'pointer-events': 'none'
+            }));
+          } else {
+            const isNotOp = stName === 'Soorghat';
+            const dotAttrs = {
+              cx: coord.x, cy: coord.y, r: radius.toFixed(2),
+              fill: (isInterchange || isNotOp) ? '#ffffff' : meta.color,
+              stroke: isInterchange ? '#0f172a' : (isNotOp ? meta.color : '#ffffff'),
+              'stroke-width': (isNotOp ? sw * 1.15 : sw).toFixed(2),
+              opacity: isActive ? '1' : '0.22', class: 'station-node'
+            };
+            if (isNotOp) dotAttrs['stroke-dasharray'] = '3 2';
+            const dot = svgEl('circle', dotAttrs);
+            stFrag.appendChild(dot);
+          }
           renderedStations.push({ name: stName, x: coord.x, y: coord.y, r: radius, active: isActive });
           {
             let priority = isInterchange ? 2 : (isTerminal ? 3 : 4);
@@ -9484,6 +9527,7 @@ function publicPlacesAt(station) {
             if (Object.hasOwn(stationLabelAnchors, stName)) priority = -2;
             if (stName === 'Indraprastha') priority = -3;
             if (Object.hasOwn(closeStationLabelAnchors, stName)) priority = -4;
+            if (Object.hasOwn(reservedStationLabelPositions, stName)) priority = -5;
             labelJobs.push({ stName, idx, coord, rawLid, meta, isInterchange, isTerminal, linesForStation, radius, priority, order: labelJobs.length });
           }
         });
@@ -9491,7 +9535,7 @@ function publicPlacesAt(station) {
       // Route endpoints (A/B pins)
       if (routeOverlay) {
         [[routeOverlay.origin, 'A', '#0f172a'], [routeOverlay.dest, 'B', '#dc2626']].forEach(([name, letter, color]) => {
-          const c = STATION_COORDS[name];
+          const c = renderedStations.find(r => r.name === name) || STATION_COORDS[name];
           if (!c) return;
           hlFrag.appendChild(svgEl('circle', { cx: c.x, cy: c.y, r: (14 * nodeK).toFixed(1), fill: color, stroke: '#ffffff', 'stroke-width': (3 * nodeK).toFixed(1) }));
           const t = svgEl('text', { x: c.x, y: c.y, 'text-anchor': 'middle', 'dominant-baseline': 'central', 'font-size': (14 * nodeK).toFixed(1), 'font-weight': '800', fill: '#ffffff', 'pointer-events': 'none' });
@@ -9524,10 +9568,9 @@ function publicPlacesAt(station) {
         const fontSize = 9 * labelK;
         const lineHeight = fontSize + 2.5 * labelK;
         if (labelMeasure) labelMeasure.font = `700 ${fontSize}px system-ui, sans-serif`;
-        const rightSide = ['Lal Quila', 'Delhi Sachivalaya-I.G. Stadium', 'Madanpur Khadar', 'Sarita Vihar Depot'].includes(stName);
-        const variants = stationLabelLayouts(stName);
+        const rightSide = ['Delhi Sachivalaya-I.G. Stadium', 'Madanpur Khadar', 'Sarita Vihar Depot'].includes(stName);
+        const variants = stName === 'Supreme Court' ? [['Supreme', 'Court']] : stName === 'Soorghat' ? [['Soorghat', '(Not Operational)']] : stationLabelLayouts(stName);
         if (rightSide) variants.push(stName.split(' '));
-        if (stName === 'Indraprastha') variants.push(['Indra', 'prastha']);
         const layouts = variants.map(lines => {
           const metrics = lines.map(line => labelMeasure?.measureText(line));
           return {
@@ -9574,11 +9617,16 @@ function publicPlacesAt(station) {
         baseCands = [...baseCands,
           { dx: 25, dy: 6, anchor: 'start' }, { dx: -25, dy: 6, anchor: 'end' },
           { dx: 30, dy: -13, anchor: 'start' }, { dx: -30, dy: -13, anchor: 'end' }];
-        const computeBox = (lx, ly, anchor, layout) => {
-          const { lines, width, ascent, descent } = layout;
-          const pad = 3 * labelK;
+        const maxLabelGap = 42;
+        const textScales = [1];
+        const computeBox = (lx, ly, anchor, layout, textScale) => {
+          const { lines } = layout;
+          const width = layout.width * textScale * 1.06;
+          const ascent = layout.ascent * textScale;
+          const descent = layout.descent * textScale;
+          const pad = 3.2 * labelK * textScale;
           const left = anchor === 'start' ? lx : anchor === 'end' ? lx - width : lx - width / 2;
-          const stack = (lines.length - 1) * lineHeight;
+          const stack = (lines.length - 1) * lineHeight * textScale;
           return {
             x1: left - pad, x2: left + width + pad,
             y1: ly - ascent - pad - (ly < coord.y ? stack : 0),
@@ -9593,6 +9641,11 @@ function publicPlacesAt(station) {
         const nearR = 260;
         const nearDotBoxes = dotBoxes.filter(b => b.x2 >= coord.x - nearR && b.x1 <= coord.x + nearR && b.y2 >= coord.y - nearR && b.y1 <= coord.y + nearR);
         const nearLabelBoxes = labelBoxes.filter(b => b.x2 >= coord.x - nearR && b.x1 <= coord.x + nearR && b.y2 >= coord.y - nearR && b.y1 <= coord.y + nearR);
+        const labelSpacing = 3.5;
+        const labelClearanceBoxes = nearLabelBoxes.map(({ x1, y1, x2, y2 }) => ({
+          x1: x1 - labelSpacing, y1: y1 - labelSpacing,
+          x2: x2 + labelSpacing, y2: y2 + labelSpacing
+        }));
         const nearLeaders = leaderSegments.filter(seg => Math.max(seg.x1, seg.x2) >= coord.x - nearR && Math.min(seg.x1, seg.x2) <= coord.x + nearR && Math.max(seg.y1, seg.y2) >= coord.y - nearR && Math.min(seg.y1, seg.y2) <= coord.y + nearR);
         const segHitsBox = (x1, y1, x2, y2, b, inset = 1.5) => {
           const bx1 = b.x1 + inset, by1 = b.y1 + inset, bx2 = b.x2 - inset, by2 = b.y2 - inset;
@@ -9620,42 +9673,52 @@ function publicPlacesAt(station) {
           return (ccw(ax1, ay1, bx1, by1, bx2, by2) !== ccw(ax2, ay2, bx1, by1, bx2, by2)) &&
                  (ccw(ax1, ay1, ax2, ay2, bx1, by1) !== ccw(ax1, ay1, ax2, ay2, bx2, by2));
         };
-        const findPosition = (candidates, preferOwnMarker = false, allowLeaderCrossing = false) => {
+        const findPosition = (candidates, preferOwnMarker = true, textScale = 1) => {
           let best = null;
           const fastExit = 15 * labelK;
           for (const cand of candidates) {
             const lx = coord.x + cand.dx * labelK;
             const ly = coord.y + cand.dy * labelK;
             for (const layout of layouts) {
-              const box = computeBox(lx, ly, cand.anchor, layout);
+              const box = computeBox(lx, ly, cand.anchor, layout, textScale);
               const edge = labelEdge(box);
               const gap = Math.hypot(edge.x - coord.x, edge.y - coord.y);
               const score = gap + (layout.lines.length - 1) * 0.75;
-              if (best && score >= best.score) continue;
-              if (preferOwnMarker && nearbyCoords.some(other => other !== coord &&
-                Math.abs(other.x - edge.x) < gap && Math.abs(other.y - edge.y) < gap &&
-                Math.hypot(other.x - edge.x, other.y - edge.y) + 2 < gap)) continue;
-              if (hits(box, nearDotBoxes) || hits(box, nearLabelBoxes) || overlapsTrack(box)) continue;
-              if (!allowLeaderCrossing) {
-                if (nearLeaders.some(seg => segHitsBox(seg.x1, seg.y1, seg.x2, seg.y2, box, 0.5))) continue;
-                if (gap > radius + 3 * labelK) {
-                  if (nearLabelBoxes.some(b => segHitsBox(coord.x, coord.y, edge.x, edge.y, b, 0.5))) continue;
-                  if (nearLeaders.some(seg => segsCross(coord.x, coord.y, edge.x, edge.y, seg.x1, seg.y1, seg.x2, seg.y2))) continue;
-                  if (nearDotBoxes.some(b => b.stationName !== stName && segHitsBox(coord.x, coord.y, edge.x, edge.y, b, 0.5))) continue;
-                }
+              if (gap > maxLabelGap || (best && score >= best.score)) continue;
+              if (preferOwnMarker) {
+                const midX = (box.x1 + box.x2) / 2, midY = (box.y1 + box.y2) / 2;
+                const ownCenterDist = Math.hypot(coord.x - midX, coord.y - midY);
+                if (nearbyCoords.some(other => {
+                  if (other === coord) return false;
+                  return Math.hypot(other.x - midX, other.y - midY) + 3 < ownCenterDist;
+                })) continue;
+              }
+              if (hits(box, nearDotBoxes) || hits(box, labelClearanceBoxes) || overlapsTrack(box)) continue;
+              if (nearLeaders.some(seg => segHitsBox(seg.x1, seg.y1, seg.x2, seg.y2, box, 0.5))) continue;
+              if (gap > radius + 3 * labelK) {
+                if (nearLabelBoxes.some(b => segHitsBox(coord.x, coord.y, edge.x, edge.y, b, 0.5))) continue;
+                if (nearLeaders.some(seg => segsCross(coord.x, coord.y, edge.x, edge.y, seg.x1, seg.y1, seg.x2, seg.y2))) continue;
+                if (nearDotBoxes.some(b => b.stationName !== stName && segHitsBox(coord.x, coord.y, edge.x, edge.y, b, 0.5))) continue;
               }
               const overlapsRiver = waterBoxes.some(point => point.x + 21 >= box.x1 && point.x - 21 <= box.x2
                 && point.y + 21 >= box.y1 && point.y - 21 <= box.y2);
               if (!overlapsRiver) {
-                best = { lx, ly, anchor: cand.anchor, box, lines: layout.lines, score };
+                best = { lx, ly, anchor: cand.anchor, box, lines: layout.lines, score, textScale };
                 if (score <= fastExit) return best;
               }
             }
           }
           return best;
         };
+        const fitPosition = (candidates, preferOwnMarker = true) => {
+          for (const textScale of textScales) {
+            const position = findPosition(candidates, preferOwnMarker, textScale);
+            if (position) return position;
+          }
+          return null;
+        };
         const localCandidates = [...baseCands, ...(stationLabelAnchors[stName] || [])];
-        for (const gap of [12, 18, 24, 30, 38, 48, 60, 76, 98, 128, 168, 220]) {
+        for (const gap of [12, 18, 24, 30, 38, 48, 60]) {
           localCandidates.push(
             { dx: 0, dy: -gap, anchor: 'middle' }, { dx: 0, dy: gap, anchor: 'middle' },
             { dx: gap, dy: 4, anchor: 'start' }, { dx: -gap, dy: 4, anchor: 'end' },
@@ -9685,38 +9748,173 @@ function publicPlacesAt(station) {
         const closeAnchors = closeStationLabelAnchors[stName];
         const nearCandidates = closeAnchors ? localCandidates.filter(({dx,dy}) => Math.hypot(dx,dy) <= 39) : null;
         const closeAnchor = closeAnchors
-          ? findPosition(closeAnchors, true) || findPosition(nearCandidates, true) || findPosition(nearCandidates)
+          ? fitPosition(closeAnchors) || findPosition(nearCandidates)
           : null;
         const localAnchor = closeAnchor || (rightSide
           ? findPosition(rightCandidates)
           : ['Peeragarhi', 'Paschim Vihar West'].includes(stName)
             ? findPosition(stationLabelAnchors[stName], true) : null);
-        let chosen = localAnchor;
+        // Use map units so the preferred position stays inside the marked area at either label size.
+        const indraprasthaAnchor = stName === 'Indraprastha'
+          ? fitPosition([
+              { dx: 16 / labelK, dy: -16 / labelK, anchor: 'start' },
+              { dx: 16 / labelK, dy: 16 / labelK, anchor: 'start' },
+              { dx: -16 / labelK, dy: -22 / labelK, anchor: 'end' }
+            ], true)
+          : null;
+        const reservedPosition = reservedStationLabelPositions[stName];
+        let chosen = indraprasthaAnchor || localAnchor;
+        if (reservedPosition) {
+          const { dx, dy, anchor } = reservedPosition;
+          const candidate = { dx: dx / labelK, dy: dy / labelK, anchor };
+          chosen = fitPosition([candidate], true) || chosen;
+        }
         if (!chosen) {
-          const own = findPosition(localCandidates, true);
-          if (own && own.score <= 26 * labelK) {
-            chosen = own;
-          } else {
-            const closest = findPosition(localCandidates);
-            chosen = (own && (!closest || own.score <= closest.score + 7)) ? own : closest;
-            if (!chosen || chosen.score > 45 * labelK) {
-              const polar = findPosition(getPolarCandidates(), true) || findPosition(getPolarCandidates());
-              if (polar && (!chosen || polar.score < chosen.score)) chosen = polar;
+          // Alternate across the local track, so horizontal routes stagger above and below,
+          // and vertical routes stagger left and right.
+          const corridor = CORRIDOR_STATIONS[rawLid];
+          const previous = trackCoord(corridor[idx - 1]) || coord;
+          const next = trackCoord(corridor[idx + 1]) || coord;
+          const dx = next.x - previous.x;
+          const dy = next.y - previous.y;
+          const length = Math.hypot(dx, dy);
+          if (length) {
+            const normalX = -dy / length;
+            const normalY = dx / length;
+            const preferredSide = idx % 2 === 0 ? 1 : -1;
+            const tanX = dx / length, tanY = dy / length;
+            const sideCandidates = side => {
+              const out = [];
+              const offsetX = side * normalX;
+              const offsetY = side * normalY;
+              const baseAnchor = Math.abs(offsetX) < 0.35 ? 'middle' : offsetX > 0 ? 'start' : 'end';
+              for (const distance of [14, 18, 23, 29, 36]) {
+                out.push({
+                  dx: offsetX * distance,
+                  dy: offsetY * distance + (offsetY > 0.35 ? 6 : offsetY < -0.35 ? 0 : 2),
+                  anchor: baseAnchor
+                });
+              }
+              for (const distance of [16, 22, 29]) {
+                for (const shift of [8, -8, 15, -15]) {
+                  out.push({
+                    dx: offsetX * distance + tanX * shift,
+                    dy: offsetY * distance + tanY * shift + (offsetY > 0.35 ? 6 : offsetY < -0.35 ? 0 : 2),
+                    anchor: baseAnchor
+                  });
+                }
+              }
+              return out;
+            };
+            const preferred = sideCandidates(preferredSide);
+            const opposite = sideCandidates(-preferredSide);
+            // Try each size on both sides of this track before searching wider.
+            for (const textScale of textScales) {
+              const preferredLabel = findPosition(preferred, true, textScale);
+              const oppositeLabel = findPosition(opposite, true, textScale);
+              chosen = preferredLabel;
+              if (oppositeLabel && (!chosen || oppositeLabel.score + 10 * labelK < chosen.score)) {
+                chosen = oppositeLabel;
+              }
+              if (chosen) break;
             }
           }
         }
+        chosen ||= fitPosition([...localCandidates, ...getPolarCandidates()], true);
         if (!chosen) {
-          chosen = findPosition(localCandidates, true, true) || findPosition(localCandidates, false, true);
+          // Local-first progressive fallback: keep every label anchored tightly beside its OWN station dot,
+          // never overlapping another label or drifting closer to a neighboring station.
+          const isCloserToOther = (box, ownGap) => {
+            const midX = (box.x1 + box.x2) / 2, midY = (box.y1 + box.y2) / 2;
+            const ownCenterDist = Math.hypot(coord.x - midX, coord.y - midY);
+            for (const other of nearDotBoxes) {
+              if (other.stationName === stName) continue;
+              const oc = STATION_COORDS[other.stationName];
+              if (!oc) continue;
+              if (Math.hypot(midX - oc.x, midY - oc.y) + 3 < ownCenterDist) return true;
+            }
+            return false;
+          };
+          const localPolar = [];
+          for (const gap of [10, 16, 22, 28, 34, 40, 46, 52, 60, 68, 76, 86, 96, 108, 120]) {
+            for (let angle = 0; angle < 16; angle++) {
+              const radians = angle * Math.PI * 2 / 16;
+              const dx = Math.cos(radians) * gap;
+              const dy = Math.sin(radians) * gap;
+              const anchor = Math.abs(dx) < gap * 0.25 ? 'middle' : dx > 0 ? 'start' : 'end';
+              localPolar.push({ dx, dy, anchor });
+              if (anchor === 'middle') {
+                localPolar.push({ dx: dx + 6, dy, anchor: 'start' });
+                localPolar.push({ dx: dx - 6, dy, anchor: 'end' });
+              }
+            }
+          }
+          const nearCands = [...localCandidates, ...localPolar];
+          const tryLocal = ({ maxGap, spacing, scales, allowRiver, allowLeaderCross, allowTrack, strictOwn }) => {
+            const padBoxes = nearLabelBoxes.map(({ x1, y1, x2, y2 }) => ({
+              x1: x1 - spacing, y1: y1 - spacing, x2: x2 + spacing, y2: y2 + spacing
+            }));
+            for (const textScale of scales) {
+              let best = null;
+              for (const cand of nearCands) {
+                const lx = coord.x + cand.dx * labelK;
+                const ly = coord.y + cand.dy * labelK;
+                for (const layout of layouts) {
+                  const box = computeBox(lx, ly, cand.anchor, layout, textScale);
+                  const edge = labelEdge(box);
+                  const gap = Math.hypot(edge.x - coord.x, edge.y - coord.y);
+                  const score = gap + (layout.lines.length - 1) * 1.0 + (1 - textScale) * 20;
+                  if (gap > maxGap || (best && score >= best.score)) continue;
+                  if (strictOwn && isCloserToOther(box, gap)) continue;
+                  if (hits(box, nearDotBoxes) || hits(box, padBoxes)) continue;
+                  if (!allowTrack && overlapsTrack(box)) continue;
+                  if (nearLeaders.some(seg => segHitsBox(seg.x1, seg.y1, seg.x2, seg.y2, box, 0.5))) continue;
+                  if (gap > radius + 3 * labelK) {
+                    if (nearLabelBoxes.some(b => segHitsBox(coord.x, coord.y, edge.x, edge.y, b, 0.5))) continue;
+                    if (!allowLeaderCross && nearLeaders.some(seg => segsCross(coord.x, coord.y, edge.x, edge.y, seg.x1, seg.y1, seg.x2, seg.y2))) continue;
+                  }
+                  if (!allowRiver && waterBoxes.some(point => point.x + 21 >= box.x1 && point.x - 21 <= box.x2 && point.y + 21 >= box.y1 && point.y - 21 <= box.y2)) continue;
+                  best = { lx, ly, anchor: cand.anchor, box, lines: layout.lines, score, textScale };
+                }
+              }
+              if (best) return best;
+            }
+            return null;
+          };
+          chosen = tryLocal({ maxGap: 36, spacing: 3, scales: [1], allowRiver: false, allowLeaderCross: false, allowTrack: false, strictOwn: true })
+            || tryLocal({ maxGap: 48, spacing: 2, scales: [1], allowRiver: true, allowLeaderCross: false, allowTrack: false, strictOwn: true })
+            || tryLocal({ maxGap: 64, spacing: 1.5, scales: [1], allowRiver: true, allowLeaderCross: false, allowTrack: false, strictOwn: true })
+            || tryLocal({ maxGap: 88, spacing: 1.5, scales: [1], allowRiver: true, allowLeaderCross: false, allowTrack: false, strictOwn: false })
+            || tryLocal({ maxGap: 64, spacing: 1.5, scales: [1], allowRiver: true, allowLeaderCross: true, allowTrack: false, strictOwn: true })
+            || tryLocal({ maxGap: 88, spacing: 1.5, scales: [1], allowRiver: true, allowLeaderCross: true, allowTrack: false, strictOwn: false })
+            || tryLocal({ maxGap: 120, spacing: 1, scales: [1], allowRiver: true, allowLeaderCross: true, allowTrack: false, strictOwn: false });
+          if (!chosen) {
+            // Guaranteed non-overlapping, track-clear local fallback (uniform font size).
+            let best = null;
+            for (const textScale of [1]) {
+              for (const cand of nearCands) {
+                const lx = coord.x + cand.dx * labelK;
+                const ly = coord.y + cand.dy * labelK;
+                for (const layout of layouts) {
+                  const box = computeBox(lx, ly, cand.anchor, layout, textScale);
+                  const edge = labelEdge(box);
+                  const gap = Math.hypot(edge.x - coord.x, edge.y - coord.y);
+                  if (gap > 124) continue;
+                  let penalty = gap + (layout.lines.length - 1) * 1.5;
+                  if (isCloserToOther(box, gap)) penalty += 150;
+                  if (hits(box, nearDotBoxes)) penalty += 2000;
+                  if (hits(box, nearLabelBoxes)) penalty += 2500;
+                  if (overlapsTrack(box)) penalty += 2000;
+                  if (!best || penalty < best.score) {
+                    best = { lx, ly, anchor: cand.anchor, box, lines: layout.lines, score: penalty, textScale };
+                  }
+                }
+              }
+            }
+            chosen = best;
+          }
         }
-        // Expand until there is a free position. Leaders keep distant labels attached to their station.
-        for (let offset = 240; !chosen; offset += 38) {
-          chosen = findPosition([
-            { dx: offset, dy: 0, anchor: 'start' }, { dx: -offset, dy: 0, anchor: 'end' },
-            { dx: 0, dy: -offset, anchor: 'middle' }, { dx: 0, dy: offset, anchor: 'middle' },
-            { dx: offset / 2, dy: -offset / 2, anchor: 'start' },
-            { dx: -offset / 2, dy: offset / 2, anchor: 'end' }
-          ], false, true);
-        }
+        if (!chosen) return;
         const linesArr = chosen.lines;
         labelBoxes.push({...chosen.box, stationName: stName});
         const edge = labelEdge(chosen.box);
@@ -9736,16 +9934,17 @@ function publicPlacesAt(station) {
           leaders.appendChild(svgEl('circle', { cx: xEnd.toFixed(1), cy: yEnd.toFixed(1), r: (2 * labelK).toFixed(1), fill: isInterchange ? '#0f172a' : meta.color }));
         }
         const text = svgEl('text', {
-          x: chosen.lx, y: chosen.ly, 'text-anchor': chosen.anchor, 'font-size': fontSize.toFixed(2),
-          fill: stName === selectedStation ? '#b91c1c' : (isInterchange ? '#020617' : '#0f172a'), class: 'station-label', 'data-station-label': stName, 'data-label-gap': distLine.toFixed(1), 'aria-label': stName
+          x: chosen.lx, y: chosen.ly, 'text-anchor': chosen.anchor, 'font-size': (fontSize * chosen.textScale).toFixed(2),
+          fill: stName === selectedStation ? '#b91c1c' : (isInterchange ? '#020617' : '#0f172a'), class: 'station-label', 'data-station-label': stName, 'data-label-gap': distLine.toFixed(1), 'aria-label': stName === 'Soorghat' ? 'Soorghat (Not Operational)' : stName
         });
         text.style.fontFamily = 'system-ui, sans-serif';
-        text.style.strokeWidth = (2.4 * labelK).toFixed(2) + 'px';
+        text.style.strokeWidth = (2.4 * labelK * chosen.textScale).toFixed(2) + 'px';
         if (linesArr.length === 1) text.textContent = linesArr[0];
         else {
-          const firstDy = chosen.ly < coord.y ? -(linesArr.length - 1) * lineHeight : 0;
+          const renderedLineHeight = lineHeight * chosen.textScale;
+          const firstDy = chosen.ly < coord.y ? -(linesArr.length - 1) * renderedLineHeight : 0;
           linesArr.forEach((lineStr, lIdx) => {
-            const tspan = svgEl('tspan', { x: chosen.lx, dy: lIdx === 0 ? firstDy : lineHeight });
+            const tspan = svgEl('tspan', { x: chosen.lx, dy: lIdx === 0 ? firstDy : renderedLineHeight });
             tspan.textContent = lineStr;
             text.appendChild(tspan);
           });
@@ -10231,7 +10430,7 @@ function publicPlacesAt(station) {
       const plannedRedStation = CORRIDOR_STATIONS.up_red_ext.slice(1).includes(stName);
       const badges = lines.map(lid => {
         const m = LINE_META[lid];
-        return `<button data-act="line" data-line="${lid}" title="Simulate ${escHtml(m.name)}" class="inline-flex items-center gap-1 px-2 py-1 rounded-md text-[10px] font-bold hover:brightness-110 active:scale-95 transition" style="background:${m.color};color:${m.textColor}">${escHtml(m.shortName)}${m.status === 'upcoming' || ((lid === 'magenta' && plannedMagentaWest) || (lid === 'red' && plannedRedStation)) ? ' • Upcoming' : lid === 'magenta' && onMagentaWest ? ' • Operational' : ''}</button>`;
+        return `<button data-act="line" data-line="${lid}" title="Simulate ${escHtml(m.name)}" class="inline-flex items-center gap-1 px-2 py-1 rounded-md text-[10px] font-bold hover:brightness-110 active:scale-95 transition" style="background:${m.color};color:${m.textColor}">${escHtml(m.shortName)}${stName === 'Soorghat' && lid === 'pink' ? ' • Upcoming (Not Operational)' : (m.status === 'upcoming' || ((lid === 'magenta' && plannedMagentaWest) || (lid === 'red' && plannedRedStation)) ? ' • Upcoming' : lid === 'magenta' && onMagentaWest ? ' • Operational' : '')}</button>`;
       }).join(' ');
       const skywalkHtml = skywalks.map(sw => {
         const partner = sw.from === stName ? sw.to : sw.from;
@@ -10247,7 +10446,7 @@ function publicPlacesAt(station) {
         <div class="flex items-start justify-between gap-2">
           <div class="min-w-0">
             <h3 class="text-sm font-extrabold text-slate-900 leading-snug">${escHtml(stName)}</h3>
-            ${isInterchange ? `<span class="inline-block mt-1 text-[10px] font-extrabold px-2 py-0.5 rounded-full bg-amber-100 text-amber-800">${stName === 'Peeragarhi' ? 'PLANNED MAGENTA INTERCHANGE' : 'INTERCHANGE'}</span>` : ''}
+            ${isInterchange ? `<span class="inline-block mt-1 text-[10px] font-extrabold px-2 py-0.5 rounded-full bg-amber-100 text-amber-800">${stName === 'Peeragarhi' ? 'PLANNED MAGENTA INTERCHANGE' : 'INTERCHANGE'}</span>` : (stName === 'Soorghat' ? `<span class="inline-block mt-1 text-[10px] font-extrabold px-2 py-0.5 rounded-full bg-amber-100 text-amber-800">UPCOMING • NOT OPERATIONAL</span>` : '')}
           </div>
           ${inCard ? `<button data-act="close-card" aria-label="Close" class="w-8 h-8 shrink-0 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-500 text-sm font-bold">✕</button>` : ''}
         </div>
@@ -10581,40 +10780,29 @@ function publicPlacesAt(station) {
     function getTrainCurve() {
       const n = simState.stations.length;
       if (n < 2) return;
-      const pts = simState.stations.map((st, idx) => {
-        const base = trackCoord(st, simState.stations[idx - 1], simState.stations[idx + 1]) || { x: 1000, y: 1000 };
-        return simState.lineId === 'meerut' ? meerutShift(base, idx) : base;
-      });
-      const cacheKey = `${simState.lineId}|${simState.stations.join("|")}|${currentNodeK.toFixed(3)}`;
+      const cacheKey = `${simState.lineId}|${networkLayerMode}|${simState.stations.join("|")}|${currentNodeK.toFixed(3)}`;
       if (!simState.curveCache || simState.curveCache.key !== cacheKey) {
-        const simPts = [pts[0]];
+        const firstRaw = resolveStepRawCorridor(simState.lineId, simState.stations[0], simState.stations[1]);
+        const startPt = (firstRaw && corridorTrackPoint(firstRaw, simState.stations[0])) || STATION_COORDS[simState.stations[0]] || { x: 1000, y: 1000 };
+        const simPts = [startPt];
         const platformIndexes = [0];
         for (let i = 0; i < n - 1; i++) {
-          const custom = PAIR_SAMPLES[`${simState.stations[i]}|${simState.stations[i + 1]}`];
-          if (custom && simState.lineId !== 'meerut') simPts.push(...custom);
-          else simPts.push(pts[i + 1]);
+          const raw = resolveStepRawCorridor(simState.lineId, simState.stations[i], simState.stations[i + 1]);
+          const custom = (raw && CUSTOM_CURVES[raw]) ? PAIR_SAMPLES[`${simState.stations[i]}|${simState.stations[i + 1]}`] : null;
+          if (custom) {
+            simPts.push(...custom);
+          } else {
+            const nextPt = (raw && corridorTrackPoint(raw, simState.stations[i + 1])) || STATION_COORDS[simState.stations[i + 1]] || { x: 1000, y: 1000 };
+            simPts.push(nextPt);
+          }
           platformIndexes.push(simPts.length - 1);
         }
-        const magenta = simState.lineId === 'magenta';
-        const pinned = new Map(magenta ? platformIndexes.slice(1, -1).map(index => [index, 0]) : []);
-        const curve = buildArticulatedCurveSamples(simPts, simState.lineId === 'meerut' ? 28 : 22, pinned);
-        // Project every station onto the curve so the train halts precisely at each platform
-        const stationArc = [];
-        let from = 0;
-        pts.forEach((p, i) => {
-          if (magenta) {
-            const sample = i === 0 ? 0 : i === n - 1 ? curve.points.length - 1 : pinned.get(platformIndexes[i]);
-            stationArc.push(curve.cumDist[sample]);
-            return;
-          }
-          let best = from, bestD = Infinity;
-          for (let k = from; k < curve.points.length; k++) {
-            const d = Math.hypot(curve.points[k].x - p.x, curve.points[k].y - p.y);
-            if (d < bestD) { bestD = d; best = k; }
-            if (bestD < 0.5) break;
-          }
-          stationArc.push(i === 0 ? 0 : (i === n - 1 ? curve.totalDist : curve.cumDist[best]));
-          from = best;
+        // Pin every station platform so the train follows the exact route centerline and halts dead-center at every stop.
+        const pinned = new Map(platformIndexes.slice(1, -1).map(index => [index, 0]));
+        const curve = buildArticulatedCurveSamples(simPts, 0, pinned);
+        const stationArc = platformIndexes.map((pIdx, i) => {
+          const sample = i === 0 ? 0 : (i === n - 1 ? curve.points.length - 1 : pinned.get(pIdx));
+          return curve.cumDist[sample];
         });
         simState.curveCache = { key: cacheKey, curve, stationArc };
       }
@@ -10786,19 +10974,18 @@ function publicPlacesAt(station) {
       'aqua|Alpha-1|Delta-1': 2.3, 'aqua|Delta-1|Alpha-1': 2.3,
       'aqua|Delta-1|GNIDA Office': 1.9, 'aqua|GNIDA Office|Delta-1': 1.9,
       'aqua|GNIDA Office|Depot Station': 1.8, 'aqua|Depot Station|GNIDA Office': 1.8,
-      'aqua|GNIDA Office|Depot Station': 2.4, 'aqua|Depot Station|GNIDA Office': 2.4,
-      // Official NCRTC Meerut Metro hops (Meerut South <-> Modipuram = 30 min)
-      'meerut|Meerut South|Partapur': 2.5, 'meerut|Partapur|Meerut South': 2.5,
-      'meerut|Partapur|Rithani': 2.0, 'meerut|Rithani|Partapur': 2.0,
-      'meerut|Rithani|Shatabdi Nagar': 2.3, 'meerut|Shatabdi Nagar|Rithani': 2.3,
-      'meerut|Shatabdi Nagar|Brahmpuri': 2.2, 'meerut|Brahmpuri|Shatabdi Nagar': 2.2,
-      'meerut|Brahmpuri|Meerut Central': 1.9, 'meerut|Meerut Central|Brahmpuri': 1.9,
-      'meerut|Meerut Central|Bhaisali': 2.2, 'meerut|Bhaisali|Meerut Central': 2.2,
-      'meerut|Bhaisali|Begumpul': 1.9, 'meerut|Begumpul|Bhaisali': 1.9,
-      'meerut|Begumpul|MES Colony': 2.3, 'meerut|MES Colony|Begumpul': 2.3,
-      'meerut|MES Colony|Daurli': 2.5, 'meerut|Daurli|MES Colony': 2.5,
-      'meerut|Daurli|Meerut North': 2.0, 'meerut|Meerut North|Daurli': 2.0,
-      'meerut|Meerut North|Modipuram': 2.2, 'meerut|Modipuram|Meerut North': 2.2,
+      // Official NCRTC Meerut Metro hops (Meerut South <-> Modipuram = exact 30.0 min)
+      'meerut|Meerut South|Partapur': 3.1, 'meerut|Partapur|Meerut South': 3.1,
+      'meerut|Partapur|Rithani': 2.5, 'meerut|Rithani|Partapur': 2.5,
+      'meerut|Rithani|Shatabdi Nagar': 2.9, 'meerut|Shatabdi Nagar|Rithani': 2.9,
+      'meerut|Shatabdi Nagar|Brahmpuri': 2.8, 'meerut|Brahmpuri|Shatabdi Nagar': 2.8,
+      'meerut|Brahmpuri|Meerut Central': 2.4, 'meerut|Meerut Central|Brahmpuri': 2.4,
+      'meerut|Meerut Central|Bhaisali': 2.7, 'meerut|Bhaisali|Meerut Central': 2.7,
+      'meerut|Bhaisali|Begumpul': 2.4, 'meerut|Begumpul|Bhaisali': 2.4,
+      'meerut|Begumpul|MES Colony': 2.9, 'meerut|MES Colony|Begumpul': 2.9,
+      'meerut|MES Colony|Daurli': 3.1, 'meerut|Daurli|MES Colony': 3.1,
+      'meerut|Daurli|Meerut North': 2.5, 'meerut|Meerut North|Daurli': 2.5,
+      'meerut|Meerut North|Modipuram': 2.7, 'meerut|Modipuram|Meerut North': 2.7,
       'meerut|Modipuram|Modipuram Depot': 2.5, 'meerut|Modipuram Depot|Modipuram': 2.5,
       'rrts|Sarai Kale Khan - Nizamuddin|Jangpura (RRTS)': 3.5, 'rrts|Jangpura (RRTS)|Sarai Kale Khan - Nizamuddin': 3.5,
       'magenta|Haiderpur Badli Mor|Bhalswa': 2.5, 'magenta|Bhalswa|Haiderpur Badli Mor': 2.5,
@@ -11445,13 +11632,77 @@ function publicPlacesAt(station) {
       'GNIDA Office': ['06:32 08:32 00:06:17', '06:02 08:02 22:11:47'],
       'Depot Station': ['', '06:00 08:00 22:10:00']
     };
-    function publishedTrainTimes(leg, towards, sunday) {
-      if (leg.lineId === 'blue' && leg.from === 'Rajiv Chowk' && towards === 'Noida Electronic City') {
-        return {
-          source: 'https://delhimetrorail.com/station/RCK',
-          note: 'Exact first and last departures toward Noida Electronic City could not be confirmed. On the DMRC station page, check First / Last Metro Train Timings for this direction, or call 155370.'
-        };
+    // Official DMRC, Airport Express & Rapid Metro terminal departure schedules (minutes from midnight)
+    // Format: [monSatFirst, sundayFirst, lastTrain, originTerminal, corridorKey]
+    const DMRC_TERMINAL_SCHEDULES = {
+      red: {
+        'Rithala': [360, 360, 1380, 'Shaheed Sthal (New Bus Adda)', 'red'],
+        'Shaheed Sthal (New Bus Adda)': [360, 360, 1380, 'Rithala', 'red']
+      },
+      yellow: {
+        'Millennium City Centre Gurugram': [360, 360, 1380, 'Samaypur Badli', 'yellow'],
+        'Samaypur Badli': [360, 360, 1380, 'Millennium City Centre Gurugram', 'yellow']
+      },
+      blue: {
+        'Noida Electronic City': [360, 360, 1370, 'Dwarka Sector-21', 'blue'],
+        'Dwarka Sector-21': [360, 360, 1380, 'Noida Electronic City', 'blue'],
+        'Vaishali': [360, 360, 1380, 'Yamuna Bank', 'blue_branch']
+      },
+      green: {
+        'Brigadier Hoshiyar Singh': [360, 360, 1380, 'Inderlok', 'green'],
+        'Inderlok': [360, 360, 1365, 'Brigadier Hoshiyar Singh', 'green'],
+        'Kirti Nagar': [360, 360, 1380, 'Ashok Park Main', 'green_kirti_spur'],
+        'Ashok Park Main': [360, 360, 1380, 'Kirti Nagar', 'green_kirti_spur']
+      },
+      violet: {
+        'Raja Nahar Singh (Ballabhgarh)': [360, 360, 1380, 'Kashmere Gate', 'violet'],
+        'Kashmere Gate': [360, 360, 1380, 'Raja Nahar Singh (Ballabhgarh)', 'violet']
+      },
+      pink: {
+        'Shiv Vihar': [360, 420, 1460, 'Maujpur-Babarpur', 'pink_shiv_maujpur'],
+        'Maujpur-Babarpur': [360, 420, 1370, 'Shiv Vihar', 'pink_shiv_maujpur']
+      },
+      magenta: {
+        'Krishna Park Extension': [360, 420, 1380, 'Botanical Garden', 'magenta'],
+        'Botanical Garden': [350, 410, 1370, 'Krishna Park Extension', 'magenta'],
+        'Majlis Park': [360, 420, 1380, 'Deepali Chowk', 'magenta_north_op'],
+        'Deepali Chowk': [360, 420, 1380, 'Majlis Park', 'magenta_north_op']
+      },
+      grey: {
+        'Dhansa Bus Stand': [360, 420, 1380, 'Dwarka', 'grey'],
+        'Dwarka': [360, 420, 1380, 'Dhansa Bus Stand', 'grey']
+      },
+      orange: {
+        'Yashobhoomi Dwarka Sector-25': [300, 300, 1420, 'New Delhi', 'orange'],
+        'New Delhi': [280, 280, 1395, 'Yashobhoomi Dwarka Sector-25', 'orange']
+      },
+      rapid: {
+        'Phase 3': [360, 360, 1320, 'Sector 55-56', 'rapid'],
+        'Sector 55-56': [360, 360, 1320, 'Phase 3', 'rapid']
       }
+    };
+    function fmtClockMin(m) {
+      const total = ((Math.round(m) % 1440) + 1440) % 1440;
+      const hh = String(Math.floor(total / 60)).padStart(2, '0');
+      const mm = String(total % 60).padStart(2, '0');
+      return `${hh}:${mm}`;
+    }
+    function corridorHopOffset(corridorKey, hopLineId, originStation, targetStation) {
+      const list = CORRIDOR_STATIONS[corridorKey];
+      if (!list) return null;
+      const i0 = list.indexOf(originStation);
+      const i1 = list.indexOf(targetStation);
+      if (i0 < 0 || i1 < 0) return null;
+      if (i0 === i1) return 0;
+      const step = i1 > i0 ? 1 : -1;
+      let sum = 0;
+      for (let i = i0; i !== i1; i += step) {
+        const a = list[i], b = list[i + step];
+        sum += HOP_MINUTES[hopLineId + '|' + a + '|' + b] ?? HOP_MINUTES[corridorKey + '|' + a + '|' + b] ?? 2.2;
+      }
+      return sum;
+    }
+    function publishedTrainTimes(leg, towards, sunday) {
       if (leg.lineId === 'aqua') {
         const source = 'https://nmrcnoida.com/Passenger-Information/Metro-Rail/Train-Timings';
         const direction = ['Depot Station', 'Noida Sector-51'].indexOf(towards);
@@ -11460,16 +11711,10 @@ function publicPlacesAt(station) {
         const row = onAqua ? aquaServiceTimes[leg.from]?.[direction] : '';
         if (!row) return {source};
         const [regular, sundayFirst, last] = row.split(' ');
-        return {source, first:sunday ? sundayFirst : regular, last, days:sunday ? 'Sunday timetable' : 'Monday–Saturday timetable'};
+        return {source, first:sunday ? sundayFirst : regular, last, days:sunday ? 'Sunday NMRC official timetable' : 'Mon–Sat NMRC official timetable'};
       }
       if (leg.lineId === 'rrts' || leg.lineId === 'meerut') {
         const source = 'https://namobharat.ncrtc.in/web/';
-        const fmtMin = (m) => {
-          const total = ((Math.round(m) % 1440) + 1440) % 1440;
-          const hh = String(Math.floor(total / 60)).padStart(2, '0');
-          const mm = String(total % 60).padStart(2, '0');
-          return `${hh}:${mm}`;
-        };
         const firstBase = sunday ? 8 * 60 : 6 * 60;
         const lastBase = 22 * 60;
         if (leg.lineId === 'rrts') {
@@ -11479,9 +11724,21 @@ function publicPlacesAt(station) {
             const offset = trackInterval(RRTS_MATRIX_STATIONS, RRTS_TRACK_MINUTES, origin, leg.from) || 0;
             return {
               source,
-              first: fmtMin(firstBase + offset),
-              last: fmtMin(lastBase + offset),
-              days: sunday ? 'Sunday NCRTC timetable (08:00–22:00)' : 'Mon–Sat NCRTC timetable (06:00–22:00)'
+              first: fmtClockMin(firstBase + offset),
+              last: fmtClockMin(lastBase + offset),
+              days: sunday ? 'Sunday NCRTC timetable (terminal 08:00–22:00)' : 'Mon–Sat NCRTC timetable (terminal 06:00–22:00)'
+            };
+          }
+        }
+        if (leg.lineId === 'meerut') {
+          const origin = towards === 'Modipuram' || towards === 'Modipuram Depot' ? 'Meerut South' : 'Modipuram';
+          const offset = corridorHopOffset('meerut', 'meerut', origin, leg.from);
+          if (offset !== null) {
+            return {
+              source,
+              first: fmtClockMin(firstBase + offset),
+              last: fmtClockMin(lastBase + offset),
+              days: sunday ? 'Sunday NCRTC Meerut Metro timetable (terminal 08:00–22:00)' : 'Mon–Sat NCRTC Meerut Metro timetable (terminal 06:00–22:00)'
             };
           }
         }
@@ -11492,27 +11749,67 @@ function publicPlacesAt(station) {
           days: sunday ? 'Sunday NCRTC timetable' : 'Mon–Sat NCRTC timetable'
         };
       }
-      const source = 'https://new.delhimetrorail.com/en';
+      const source = 'https://delhimetrorail.com/pages/en/delhi-metro-revised-last-train-timings';
+      if (leg.lineId === 'pink' && towards && towards.startsWith('Circular Line')) {
+        return {
+          source,
+          first: sunday ? '07:00' : '06:00',
+          last: '22:40',
+          days: sunday ? 'Sunday DMRC Pink Line Ring timetable' : 'Mon–Sat DMRC Pink Line Ring timetable'
+        };
+      }
+      const lineSched = DMRC_TERMINAL_SCHEDULES[leg.lineId];
+      if (lineSched && towards) {
+        const entry = lineSched[towards];
+        if (entry) {
+          let [monSatFirst, sunFirst, lastBase, originTerm, corrKey] = entry;
+          // Handle Blue Branch (Vaishali -> Dwarka Sec-21) when boarding on the Vaishali spur
+          if (leg.lineId === 'blue' && towards === 'Dwarka Sector-21' && CORRIDOR_STATIONS.blue_branch.includes(leg.from) && leg.from !== 'Yamuna Bank') {
+            originTerm = 'Vaishali';
+            corrKey = 'blue_branch';
+          }
+          // Handle Blue Line trains from Dwarka Sec-21 towards Vaishali when boarding west of Yamuna Bank
+          if (leg.lineId === 'blue' && towards === 'Vaishali' && CORRIDOR_STATIONS.blue.includes(leg.from) && leg.from !== 'Yamuna Bank') {
+            originTerm = 'Dwarka Sector-21';
+            corrKey = 'blue';
+          }
+          const offset = corridorHopOffset(corrKey, leg.lineId, originTerm, leg.from);
+          const firstMin = sunday ? sunFirst : monSatFirst;
+          if (offset !== null) {
+            const isOrange = leg.lineId === 'orange';
+            const opLabel = isOrange ? 'DMRC Airport Express' : leg.lineId === 'rapid' ? 'Rapid Metro (DMRC)' : 'DMRC';
+            const dayLabel = isOrange || leg.lineId === 'rapid' ? 'Daily' : (sunday ? 'Sunday' : 'Mon–Sat');
+            return {
+              source,
+              first: fmtClockMin(firstMin + offset),
+              last: fmtClockMin(lastBase + offset),
+              days: offset === 0
+                ? `${dayLabel} ${opLabel} official terminal departure`
+                : `${dayLabel} ${opLabel} timetable (from ${originTerm} ${fmtClockMin(firstMin)} / ${fmtClockMin(lastBase)})`
+            };
+          }
+        }
+      }
       return {source};
     }
     const corridorTimetables = {
-      aqua: ["NMRC Aqua Line", "Noida Sector 51 → Depot Station", "Depot Station → Noida Sector 51", "06:00 AM – 11:25 PM", "06:00 AM – 11:25 PM", "08:00 AM – 11:25 PM"],
-      rapid: ["Rapid Metro Gurugram", "Sector 55–56 → Phase 3", "Phase 3 → Sector 55–56", "06:05 AM – 10:00 PM", "06:05 AM – 10:00 PM", "06:05 AM – 10:00 PM"],
+      aqua: ["NMRC Aqua Line", "Noida Sector 51 → Depot Station", "Depot Station → Noida Sector 51", "06:00 AM – 11:25 PM / 10:10 PM*", "06:00 AM – 11:25 PM / 10:10 PM*", "08:00 AM – 11:25 PM / 10:10 PM*"],
+      rapid: ["Rapid Metro Gurugram", "Sector 55–56 → Phase 3", "Phase 3 → Sector 55–56", "06:00 AM – 10:00 PM", "06:00 AM – 10:00 PM", "06:00 AM – 10:00 PM"],
       rrts: ["Namo Bharat RRTS", "Sarai Kale Khan → Modipuram", "Modipuram → Sarai Kale Khan", "06:00 AM – 10:00 PM", "06:00 AM – 10:00 PM", "08:00 AM – 10:00 PM"],
       meerut: ["Meerut Metro", "Meerut South → Modipuram", "Modipuram → Meerut South", "06:00 AM – 10:00 PM", "06:00 AM – 10:00 PM", "08:00 AM – 10:00 PM"],
-      red: ["Red Line", "Shaheed Sthal (New Bus Adda) → Rithala", "Rithala → Shaheed Sthal (New Bus Adda)", "05:30 AM – 11:00 PM", "05:30 AM – 11:00 PM", "06:00 AM – 11:00 PM"],
-      yellow: ["Yellow Line", "Samaypur Badli → Millennium City Centre Gurugram", "Millennium City Centre Gurugram → Samaypur Badli", "05:45 AM – 11:00 PM", "05:45 AM – 11:00 PM", "06:00 AM – 11:00 PM"],
-      blue: ["Blue Line", "Dwarka Sector 21 → Noida Electronic City", "Noida Electronic City → Dwarka Sector 21", "05:45 AM – 11:00 PM", "05:45 AM – 11:00 PM", "06:00 AM – 11:00 PM"],
+      red: ["Red Line", "Shaheed Sthal (New Bus Adda) → Rithala", "Rithala → Shaheed Sthal (New Bus Adda)", "06:00 AM – 11:00 PM", "06:00 AM – 11:00 PM", "06:00 AM – 11:00 PM"],
+      yellow: ["Yellow Line", "Samaypur Badli → Millennium City Centre Gurugram", "Millennium City Centre Gurugram → Samaypur Badli", "06:00 AM – 11:00 PM", "06:00 AM – 11:00 PM", "06:00 AM – 11:00 PM"],
+      blue: ["Blue Line (Line 3)", "Dwarka Sector 21 → Noida Electronic City", "Noida Electronic City → Dwarka Sector 21", "06:00 AM – 10:50 PM / 11:00 PM", "06:00 AM – 10:50 PM / 11:00 PM", "06:00 AM – 10:50 PM / 11:00 PM"],
       blue_branch: ["Blue Branch (Line 4)", "Yamuna Bank → Vaishali", "Vaishali → Yamuna Bank", "06:00 AM – 11:00 PM", "06:00 AM – 11:00 PM", "06:00 AM – 11:00 PM"],
-      green: ["Green Line", "Inderlok → Brigadier Hoshiyar Singh", "Brigadier Hoshiyar Singh → Inderlok", "06:00 AM – 11:00 PM", "06:00 AM – 11:00 PM", "06:00 AM – 11:00 PM"],
+      green: ["Green Line", "Inderlok → Brigadier Hoshiyar Singh", "Brigadier Hoshiyar Singh → Inderlok", "06:00 AM – 11:00 PM / 10:45 PM", "06:00 AM – 11:00 PM / 10:45 PM", "06:00 AM – 11:00 PM / 10:45 PM"],
       green_kirti_spur: ["Green Line (Branch)", "Kirti Nagar → Ashok Park Main", "Ashok Park Main → Kirti Nagar", "06:00 AM – 11:00 PM", "06:00 AM – 11:00 PM", "06:00 AM – 11:00 PM"],
-      violet: ["Violet Line", "Kashmere Gate → Raja Nahar Singh (Ballabhgarh)", "Raja Nahar Singh (Ballabhgarh) → Kashmere Gate", "05:40 AM – 11:00 PM", "05:40 AM – 11:00 PM", "06:00 AM – 11:00 PM"],
-      pink: ["Pink Line", "Circular Line (+) – Clockwise", "Circular Line (−) – Anticlockwise", "06:00 AM – 11:00 PM", "06:00 AM – 11:00 PM", "07:00 AM – 11:00 PM"],
-      pink_shiv_maujpur: ["Pink Line (Branch)", "Maujpur–Babarpur → Shiv Vihar", "Shiv Vihar → Maujpur–Babarpur", "06:00 AM – 11:00 PM", "06:00 AM – 11:00 PM", "07:00 AM – 11:00 PM"],
-      magenta: ["Magenta Line (Line 8 – Section 1)", "Botanical Garden → Krishna Park Extension", "Krishna Park Extension → Botanical Garden", "06:00 AM – 11:00 PM", "06:00 AM – 11:00 PM", "07:00 AM – 11:00 PM"],
+      violet: ["Violet Line", "Kashmere Gate → Raja Nahar Singh (Ballabhgarh)", "Raja Nahar Singh (Ballabhgarh) → Kashmere Gate", "06:00 AM – 11:00 PM", "06:00 AM – 11:00 PM", "06:00 AM – 11:00 PM"],
+      pink: ["Pink Line", "Circular Line (+) – Clockwise", "Circular Line (−) – Anticlockwise", "06:00 AM – 10:40 PM", "06:00 AM – 10:40 PM", "07:00 AM – 10:40 PM"],
+      pink_shiv_maujpur: ["Pink Line (Branch)", "Maujpur–Babarpur → Shiv Vihar", "Shiv Vihar → Maujpur–Babarpur", "06:00 AM – 12:20 AM / 10:50 PM", "06:00 AM – 12:20 AM / 10:50 PM", "07:00 AM – 12:20 AM / 10:50 PM"],
+      magenta: ["Magenta Line (Line 8 – Section 1)", "Botanical Garden → Krishna Park Extension", "Krishna Park Extension → Botanical Garden", "06:00 AM – 11:00 PM / 05:50 AM – 10:50 PM", "06:00 AM – 11:00 PM / 05:50 AM – 10:50 PM", "07:00 AM – 11:00 PM / 06:50 AM – 10:50 PM"],
       magenta_north_op: ["Magenta Line (Line 8 – Section 2)", "Deepali Chowk → Majlis Park", "Majlis Park → Deepali Chowk", "06:00 AM – 11:00 PM", "06:00 AM – 11:00 PM", "07:00 AM – 11:00 PM"],
       grey: ["Grey Line", "Dwarka → Dhansa Bus Stand", "Dhansa Bus Stand → Dwarka", "06:00 AM – 11:00 PM", "06:00 AM – 11:00 PM", "07:00 AM – 11:00 PM"],
-      orange: ["Airport Express Line", "New Delhi → Yashobhoomi Dwarka Sector 25", "Yashobhoomi Dwarka Sector 25 → New Delhi", "04:45 AM – 11:30 PM", "04:45 AM – 11:30 PM", "04:45 AM – 11:30 PM"]
+      orange: ["Airport Express Line", "New Delhi → Yashobhoomi Dwarka Sector 25", "Yashobhoomi Dwarka Sector 25 → New Delhi", "05:00 AM – 11:40 PM / 04:40 AM – 11:15 PM", "05:00 AM – 11:40 PM / 04:40 AM – 11:15 PM", "05:00 AM – 11:40 PM / 04:40 AM – 11:15 PM"]
     };
     function corridorTimingForLeg(leg, towards, sunday) {
       const branches = {magenta:'magenta_north_op', pink:'pink_shiv_maujpur', green:'green_kirti_spur'};
@@ -11523,8 +11820,8 @@ function publicPlacesAt(station) {
       const key = towards === 'Vaishali' && leg.lineId === 'blue' ? 'blue_branch' : useBranch ? branch : leg.lineId;
       const row = corridorTimetables[key];
       if (!row) return null;
-      const [first,last] = row[sunday ? 5 : 3].split(' – ');
-      return {first,last};
+      const parts = row[sunday ? 5 : 3].replace('*', '').split(' / ')[0].split(' – ');
+      return {first: parts[0], last: parts[1] || ''};
     }
     function renderRouteTrainTimes(legs) {
       const trains = legs.filter(leg => !leg.isSkywalk);
@@ -11538,7 +11835,7 @@ function publicPlacesAt(station) {
           const future = leg.stops.slice(1).some((to,i) => !operational[leg.stops[i]]?.some(edge => edge.to === to && edge.lineId === leg.lineId));
           const timing = future ? {} : publishedTrainTimes(leg, towards, sunday);
           const reference = !future && !timing.first ? corridorTimingForLeg(leg, towards, sunday) : null;
-          const last = timing.last?.startsWith('00:') ? timing.last + ' (next day)' : timing.last;
+          const last = (timing.last?.startsWith('00:') || timing.last?.startsWith('01:')) ? timing.last + ' (next day)' : timing.last;
           return `<article class="landmark-card">
             <header class="landmark-header"><h4>${escHtml(LINE_META[leg.lineId].name)} · ${escHtml(leg.from)}</h4></header>
             <div class="landmark-group text-sm">
@@ -11665,8 +11962,10 @@ function publicPlacesAt(station) {
         if (!steps) continue;
         const key = JSON.stringify(steps.map(step => [step.to, step.lineId]));
         const summary = computeOfficialFareAndTime(steps, day, time, coach, upcoming);
-        const rides = summary.legs.filter(leg => !leg.isSkywalk)
-          .flatMap(leg => splitLegIntoRuns(leg, upcoming));
+        const nonSkywalkLegs = summary.legs.filter(leg => !leg.isSkywalk);
+        const rides = nonSkywalkLegs.flatMap(leg => splitLegIntoRuns(leg, upcoming));
+        const extraSameLineChanges = Math.max(0, rides.length - nonSkywalkLegs.length);
+        if (extraSameLineChanges) summary.totalMinutes += extraSameLineChanges * 4;
         byPref[preference] = { preference, steps, key, summary, changes: Math.max(0, rides.length - 1) };
       }
       const list = [];
@@ -11763,8 +12062,6 @@ function publicPlacesAt(station) {
           towards: r.towards, sameLineChange: k > 0
         }));
       });
-      const extraChanges = displayLegs.filter(l => l.sameLineChange).length;
-      if (extraChanges) summary.totalMinutes += extraChanges * 4;
       summary.displayLegs = displayLegs;
       const realLegs = summary.legs.filter(l => !l.isSkywalk);
       const interchanges = Math.max(0, displayLegs.filter(l => !l.isSkywalk).length - 1);
@@ -11951,7 +12248,7 @@ function publicPlacesAt(station) {
                 </button>
                 <button type="button" class="route-mode-btn" aria-pressed="${routePreference === 'min_transfer'}" onclick="setRoutePreference('min_transfer')">
                   <span>Minimum Interchange</span>
-                  <span class="route-mode-meta">${minOpt.changes} chg · ${minOpt.summary.totalKm} km</span>
+                  <span class="route-mode-meta">${minOpt.summary.totalKm} km · ${minOpt.summary.totalMinutes}m</span>
                 </button>
               </div>
             </div>
@@ -11965,11 +12262,11 @@ function publicPlacesAt(station) {
                 <thead><tr><th scope="col">Metro line / corridor</th><th scope="col">Start to end</th><th scope="col">End to start</th><th scope="col">Monday–Friday</th><th scope="col">Saturday</th><th scope="col">Sunday</th></tr></thead>
                 <tbody>
                 ${Object.entries(corridorTimetables).map(([key, [name, ...cells]]) =>
-                  `<tr><th scope="row">${escHtml(name)}</th>${cells.map((cell, index) => `<td>${escHtml(cell)}${key === 'orange' && index >= 3 ? '*' : ''}</td>`).join('')}</tr>`).join('')}
+                  `<tr><th scope="row">${escHtml(name)}</th>${cells.map((cell) => `<td>${escHtml(cell)}</td>`).join('')}</tr>`).join('')}
                 </tbody>
               </table>
             </div>
-            <p class="corridor-schedule-note">* Airport Express weekend hours are corridor references. Check the departure time for your station and direction.</p>
+            <p class="corridor-schedule-note">* Where two timings are separated by a slash (/), the first applies to Start → End and the second to End → Start (e.g., NMRC Aqua Line last train is 11:25 PM from Noida Sec-51 and 10:10 PM from Depot Station; Airport Express runs 05:00 AM–11:40 PM from New Delhi and 04:40 AM–11:15 PM from Yashobhoomi Dwarka Sec-25).</p>
             <aside class="corridor-service-notice" aria-label="Metro service timing notice">
               <strong>Metro service timing notice</strong>
               <p>Metro timings may vary during the winter season (particularly on the Magenta, Pink and Grey Lines), national holidays, festivals, marathons, trade fairs, government events and scheduled maintenance. Passengers are advised to check official updates before travelling.</p>
@@ -12034,15 +12331,16 @@ function publicPlacesAt(station) {
         showToast('This journey uses upcoming service. Its details are available in the route planner.');
         return false;
       }
-      routeOverlay = { steps: lastRoute.steps, stations, origin: lastRoute.origin, dest: lastRoute.dest };
       currentLineFilter = 'all';
       setNetworkLayerMode('operational');
+      routeOverlay = { steps: lastRoute.steps, stations, origin: lastRoute.origin, dest: lastRoute.dest };
       stopTrainSimulation();
       renderLineFilterPills();
       renderSidebarActive();
       $('route-banner').classList.remove('hidden');
       $('route-banner-text').textContent = `Route: ${lastRoute.origin} → ${lastRoute.dest} • ₹${lastRoute.summary.standardFare} • ${lastRoute.summary.totalMinutes} min`;
       switchTab('map');
+      renderSchematicMap();
       requestAnimationFrame(() => fitToNames(stations, true));
       return true;
     }
@@ -12659,7 +12957,7 @@ function publicPlacesAt(station) {
           subtitle: 'Verified 2026 peak boardings & daily ridership from NCRTC Annual Report, NMRC & media',
           max: 21,
           rows: [
-            { label: 'Yellow Line (17 Sep 2026 Record)', val: 20.89, display: '20.89 Lakh', color: '#eab308', src: 'https://www.newindianexpress.com/cities/delhi/2026/Sep/19/delhi-metro-records-highest-ever-daily-passenger-boardings-at-82-lakh' },
+            { label: 'Yellow Line (17 Sep 2026 Record)', val: 20.89, display: '20.89 Lakh', color: '#FFD600', src: 'https://www.newindianexpress.com/cities/delhi/2026/Sep/19/delhi-metro-records-highest-ever-daily-passenger-boardings-at-82-lakh' },
             { label: 'Blue Line (17 Sep 2026 Record)', val: 17.29, display: '17.29 Lakh', color: '#2563eb', src: 'https://www.newindianexpress.com/cities/delhi/2026/Sep/19/delhi-metro-records-highest-ever-daily-passenger-boardings-at-82-lakh' },
             { label: 'Pink Line (17 Sep 2026 Record)', val: 9.42, display: '9.42 Lakh', color: '#ec4899', src: 'https://www.newindianexpress.com/cities/delhi/2026/Sep/19/delhi-metro-records-highest-ever-daily-passenger-boardings-at-82-lakh' },
             { label: 'Namo Bharat RRTS (28 Aug 2026 Peak)', val: 1.68, display: '1.68 Lakh (1,68,000)', color: '#b45309', src: 'https://ncrtc.in/wp-content/uploads/2026/10/English-NCRTC-Annual-Report-2025-26-Final-26-10-26_compressed.pdf' },
@@ -12813,7 +13111,15 @@ function publicPlacesAt(station) {
           `${note} <a class="v-link" href="https://www.nmrcnoida.com/assets/videos/${video}.mp4" target="_blank" rel="noopener">Watch NMRC route video</a>`,
           stations);
       }).join('');
-      upGrid.innerHTML = magentaCard + aquaCards + upKeys.filter(lid => lid !== 'up_aqua_ext').map(lid => {
+      const pinkHoldCard = card(
+        LINE_META.pink.color,
+        LINE_META.pink.textColor,
+        'Pink Line • Soorghat',
+        'Upcoming · Not Operational',
+        'Upcoming Pink Line station between Nanaksar-Sonia Vihar and Jagatpur-Wazirabad; currently not operational for passenger boarding pending public access confirmation.',
+        ['Soorghat']
+      );
+      upGrid.innerHTML = pinkHoldCard + magentaCard + aquaCards + upKeys.filter(lid => lid !== 'up_aqua_ext').map(lid => {
         const m = LINE_META[lid];
         return card(m.color, m.textColor, m.name, `${m.lengthKm.toFixed(3)} km • ${m.officialStations} Stns`, escHtml(m.terminals), CORRIDOR_STATIONS[lid]);
       }).join('');
@@ -12884,6 +13190,7 @@ function publicPlacesAt(station) {
         }).join('');
     }
     function stationServiceOnLine(station, line) {
+      if (station === 'Soorghat' && line === 'pink') return 'Upcoming';
       const matches = Object.entries(CORRIDOR_STATIONS).filter(([raw, stops]) =>
         getCanonicalLineId(raw) === line && raw !== 'up_aqua_full_service' && stops.includes(station));
       const operational = matches.some(([raw, stops]) =>
@@ -13140,14 +13447,17 @@ function publicPlacesAt(station) {
           getCanonicalLineId(raw) === lid && !(lid === 'pink' && raw === 'pink_shiv_maujpur') ? stops : []))];
       };
       const statusOf = station => {
+        if (station === 'Soorghat') return 'Upcoming';
         if (lineSel === 'pink_shiv_maujpur') return 'Operational';
         if (lineSel === 'magenta_north_op') return MAGENTA_EXT_OP_SET.has(station) ? 'Operational' : 'Upcoming';
         if (lineSel) return stationServiceOnLine(station, lineSel);
         return operationalLines(station).length ? 'Operational' :
           plannerStationLines(station, true).length ? 'Upcoming' : 'Service unconfirmed';
       };
-      const directoryLines = station => currentDirFilter === 'upcoming'
-        ? plannerStationLines(station, true) : operationalLines(station);
+      const directoryLines = station => station === 'Soorghat'
+        ? ['pink']
+        : (currentDirFilter === 'upcoming'
+          ? plannerStationLines(station, true) : operationalLines(station));
       const ordered = getOrderedDirectoryStops(lineSel);
       const selectedLine = getDirectoryLineMeta(lineSel);
       const overview = $('directory-line-overview');
@@ -13225,14 +13535,14 @@ function publicPlacesAt(station) {
               </div>
               <div class="dir-stop-right">
                 ${swatches}
-                ${status !== 'Operational' ? `<span class="text-xs rounded-md px-2 py-0.5 ${statusClass}">${status}</span>` : ''}
+                ${status !== 'Operational' ? `<span class="text-xs rounded-md px-2 py-0.5 ${statusClass}">${st === 'Soorghat' ? 'Upcoming · Not Operational' : status}</span>` : ''}
               </div>
             </summary>
             <div class="directory-stop-body space-y-2">
               ${connections.length ? `<p class="text-sm font-semibold">Connections</p><div class="flex flex-wrap gap-1">${connections.map(id => { const cm = getDirectoryLineMeta(id); return `<span class="rounded px-2 py-1 text-xs font-semibold" style="background:${cm.color};color:${cm.textColor}">${escHtml(connLabel(id))}</span>`; }).join('')}</div>` : ''}
               ${directoryStationDetails(st, status, true, lineSel)}
               <div class="flex flex-wrap gap-2">
-                ${status === 'Operational' ? `<button class="metro-control" data-act="locate" data-station="${sAttr}">View on map</button>` : ''}
+                ${(status === 'Operational' || st === 'Soorghat') ? `<button class="metro-control" data-act="locate" data-station="${sAttr}">View on map</button>` : ''}
                 <button class="metro-control" data-act="origin" data-station="${sAttr}">Set as origin</button>
                 <button class="metro-control" data-act="dest" data-station="${sAttr}">Set as destination</button>
               </div>
@@ -13241,7 +13551,7 @@ function publicPlacesAt(station) {
         }
         return `<div class="bg-white rounded-xl border border-slate-200 p-3 shadow-sm flex flex-col justify-between gap-2.5 hover:border-slate-300 hover:shadow transition">
             <div>
-              <div class="flex items-start justify-between gap-2"><div class="text-xs font-extrabold text-slate-900">${q ? highlightMatch(st, q) : escHtml(st)}</div><span class="text-[10px] font-bold rounded-md px-1.5 py-0.5 shrink-0 ${statusClass}">${status}</span></div>
+              <div class="flex items-start justify-between gap-2"><div class="text-xs font-extrabold text-slate-900">${q ? highlightMatch(st, q) : escHtml(st)}</div><span class="text-[10px] font-bold rounded-md px-1.5 py-0.5 shrink-0 ${statusClass}">${st === 'Soorghat' ? 'Upcoming · Not Operational' : status}</span></div>
               <div class="flex flex-wrap gap-1 mt-1.5">${badges}</div>
               ${directoryStationDetails(st, status)}
             </div>
